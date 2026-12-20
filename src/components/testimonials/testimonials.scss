@@ -22,7 +22,7 @@
   }
 
   &__card {
-    @include glass(2rem);
+    @include glass(var(--radius-panel));
     // A violet tint in the top-right corner keeps a trace of the brand
     // gradient without turning the glass opaque.
     background: radial-gradient(

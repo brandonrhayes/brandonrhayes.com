@@ -8,7 +8,7 @@
 }
 
 .service {
-  @include glass(2rem);
+  @include glass(var(--radius-panel));
   display: flex;
   flex-direction: column;
   justify-content: space-between; /* push last element to bottom */
@@ -25,7 +25,7 @@
     rgba(127, 90, 255, 0.26)
   );
   padding: 2rem;
-  border-radius: 2rem 2rem 0 0;
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 

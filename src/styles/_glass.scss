@@ -52,7 +52,7 @@
 // A tray of small controls (carousel dots, pause) floating over a photo or
 // under a carousel. Darker than panel glass so the dots read on any photo.
 @mixin glass-tray($positioned: false) {
-  @include glass(2rem, $positioned: $positioned);
+  @include glass(var(--radius-panel), $positioned: $positioned);
   background: rgba(20, 20, 45, 0.3);
   display: flex;
   align-items: center;
