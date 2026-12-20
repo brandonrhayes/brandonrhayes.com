@@ -137,10 +137,31 @@ body {
       opacity: 1;
     }
   }
+
+  &__quote {
+    display: block;
+    transition: opacity 0.6s ease;
+
+    &--hidden {
+      opacity: 0;
+    }
+  }
+
+  &__line {
+    display: block;
+  }
+
+  &__author {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--color-light);
+  }
 }
 
-/* ================ MEDIA QUERIES (SMALL DEVICES) ================ */
-@media screen and (max-width: 600px) {
+/* Below this width the photo window and the floating nav take the
+   bottom-right corner, so the quote would sit on top of them. */
+@media screen and (max-width: 1150px) {
   .message {
     display: none;
   }
