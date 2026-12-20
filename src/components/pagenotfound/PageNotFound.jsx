@@ -1,12 +1,12 @@
 import './pagenotfound.scss';
 import SAFARI_ME from '../../assets/images/brandon-safari.webp';
-import SCENE from '../../assets/images/scene-moose-mountain.jpg';
-import SCENE_SM from '../../assets/images/scene-moose-mountain-1200.jpg';
+import SCENE from '../../assets/images/moose-watermark.webp';
+import SCENE_SM from '../../assets/images/moose-watermark-1200.webp';
 
 const PageNotFound = () => {
   return (
     <main className="notfound">
-      {/* The moose from the home page, behind the glass. */}
+      {/* The moose as a dim watermark behind the glass. */}
       <img
         className="notfound-scene"
         src={SCENE_SM}

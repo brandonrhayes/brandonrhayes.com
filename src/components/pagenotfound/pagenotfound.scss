@@ -6,8 +6,8 @@
   overflow: hidden;
 }
 
-/* The home page's moose scene fills the page so the glass card has
-   something to refract. A navy wash keeps the card's text readable. */
+/* The moose fills the page at half opacity, like a watermark, so the
+   glass card has something to refract. A navy wash keeps text readable. */
 .notfound-scene {
   position: fixed;
   inset: 0;
@@ -15,6 +15,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  opacity: 0.5; // a dim watermark, not a feature image
   z-index: 0;
   pointer-events: none;
 }
@@ -91,6 +92,17 @@
   pointer-events: none;
 }
 @media screen and (max-width: 600px) {
+  /* Show the whole moose on phones instead of cropping its antlers,
+     and fade its top and bottom edges into the page. */
+  .notfound-scene {
+    inset: 4vh auto auto 50%;
+    width: 230vw;
+    height: auto;
+    transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 60%, transparent);
+    mask-image: linear-gradient(transparent, #000 15%, #000 60%, transparent);
+  }
+
   .page-notfound-wrapper {
     padding-bottom: 9rem;
   }
