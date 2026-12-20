@@ -48,6 +48,5 @@ Ask first before anything you can't undo: deleting branches with unmerged work, 
 
 Keep this list short and honest. Remove a row in the PR that finishes it. Fix stale rows as soon as you find them.
 
-- Add a `<main>` landmark around the home page sections (`src/Home.jsx`). Handed to Grok as `fix/main-landmark`
 - Make the social links match across header, footer and contact
 - Clean up design token drift between `src/index.scss` and component styles
