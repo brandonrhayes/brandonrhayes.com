@@ -1,0 +1,50 @@
+// Liquid glass: the same material as the hero photo window.
+// A translucent fill over a blurred, saturated backdrop, a light rim that is
+// brightest at the top-left (where the light hits) and picks up the accent
+// blue at the bottom-right, a thin inner highlight, and a soft offset shadow.
+// Tokens live in :root (index.scss) so plain-CSS files can use them too.
+
+@mixin glass($radius: 1.5rem, $positioned: true) {
+  @if $positioned {
+    position: relative;
+  }
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 0;
+  border-radius: $radius;
+  box-shadow: var(--glass-shine), var(--glass-depth);
+  transition: background var(--glass-ease), box-shadow var(--glass-ease),
+    transform var(--glass-ease);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0.8;
+    pointer-events: none;
+    transition: opacity var(--glass-ease);
+  }
+}
+
+// For glass that is a link or a control.
+@mixin glass-hover {
+  &:hover,
+  &:focus-visible {
+    background: var(--glass-fill-hover);
+    box-shadow: var(--glass-shine), var(--glass-depth-hover);
+    transform: translateY(-3px);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}

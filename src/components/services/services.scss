@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 .services__container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -6,27 +8,25 @@
 }
 
 .service {
-  background: var(--color-bg-variant);
-  border-radius: 2rem;
-  border: 1px solid var(--color-primary);
-  transition: var(--transition);
+  @include glass(2rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between; /* push last element to bottom */
 }
 
-.service:hover {
-  background: transparent;
-  border-color: var(--color-primary-variant);
-  cursor: default;
-}
+
 
 .service__head {
-  background: var(--color-darkened-magical);
-
+  // Tinted glass: the brand gradient at low strength, so the head reads as
+  // part of the same pane rather than a solid cap.
+  background: linear-gradient(
+    135deg,
+    rgba(77, 181, 255, 0.22),
+    rgba(127, 90, 255, 0.26)
+  );
   padding: 2rem;
   border-radius: 2rem 2rem 0 0;
-  box-shadow: 0 2rem 1rem rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .service__head h3 {

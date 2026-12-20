@@ -40,6 +40,31 @@
     #3b0f66 100%
   );
 
+  /* Liquid glass (see src/styles/_glass.scss) */
+  --glass-fill: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.025)
+  );
+  --glass-fill-hover: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.045)
+  );
+  --glass-rim: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.1) 30%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(255, 255, 255, 0.08) 80%,
+    rgba(77, 181, 255, 0.45)
+  );
+  --glass-blur: blur(20px) saturate(1.6);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --glass-depth: 0 1.25rem 2.5rem -1.25rem rgba(4, 4, 20, 0.6);
+  --glass-depth-hover: 0 1.75rem 3rem -1.25rem rgba(4, 4, 20, 0.7);
+  --glass-ease: 450ms cubic-bezier(0.16, 1, 0.3, 1);
+
   --transition: all 400ms ease;
   --container-width-lg: 75%;
   --container-width-md: 86%;
@@ -48,21 +73,53 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-bg);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(77, 181, 255, 0.35) transparent;
 }
 
 ::-webkit-scrollbar {
-  display: none;
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(77, 181, 255, 0.35);
+  border-radius: 8px;
+}
+
+::selection {
+  background: rgba(77, 181, 255, 0.35);
+  color: var(--color-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
 body {
   font-family: "Poppins", sans-serif;
-  background: var(--color-bg);
   color: var(--color-white);
   line-height: 1.7;
-  background-image: none;
 }
 
-/* Can add bg image later */
+/* The light the glass refracts: soft blue and violet blooms behind every
+   section, fixed so panels pick up different colour as they scroll past. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+      55% 45% at 12% 18%,
+      rgba(77, 181, 255, 0.16),
+      transparent 70%
+    ),
+    radial-gradient(50% 50% at 88% 55%, rgba(127, 90, 255, 0.2), transparent 70%),
+    radial-gradient(45% 40% at 35% 100%, rgba(0, 125, 178, 0.16), transparent 70%),
+    var(--color-bg);
+}
 
 /* ================ GENERAL STYLES ================ */
 .container {
@@ -112,15 +169,24 @@ section {
   margin-bottom: 5rem;
 }
 
-section > h2,
-section > h5 {
-  text-align: center;
-  color: var(--color-light);
-}
-
 section > h2 {
+  text-align: center;
   color: var(--color-primary);
   margin-bottom: 3rem;
+}
+
+/* One line under a section heading: the heading leads, this supports it. */
+section > h2:has(+ .section__lede) {
+  margin-bottom: 0.5rem;
+}
+
+.section__lede {
+  max-width: 60ch;
+  margin: 0 auto 3rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--color-light);
+  text-wrap: balance;
 }
 
 .text-light {
@@ -140,22 +206,31 @@ a {
   width: max-content;
   display: inline-block;
   color: var(--color-primary);
-  padding: 0.75rem 1.2rem;
-  border-radius: 0.4rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
   cursor: pointer;
-  border: 1px solid var(--color-primary);
-  transition: var(--transition);
+  border: 1px solid rgba(77, 181, 255, 0.45);
+  background: rgba(77, 181, 255, 0.08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background var(--glass-ease), color var(--glass-ease),
+    box-shadow var(--glass-ease), transform var(--glass-ease);
 
   &:hover {
     background: var(--color-white);
     color: var(--color-bg);
     border-color: transparent;
+    transform: translateY(-2px);
   }
 }
 
 .btn-primary {
   background: var(--color-primary);
+  border-color: transparent;
   color: var(--color-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0.75rem 1.5rem -0.75rem rgba(77, 181, 255, 0.6);
 }
 
 .btn-primary-variant {
@@ -168,19 +243,19 @@ a {
   color: var(--color-white);
   padding: 0.75rem 2rem;
   border: none;
-  border-radius: 12px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: all 0.3s ease-in-out;
-  box-shadow: 0 0 15px rgba(77, 181, 255, 0.25);
-  /* soft glow */
+  transition: background var(--glass-ease), box-shadow var(--glass-ease),
+    transform var(--glass-ease);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0.75rem 1.75rem -0.75rem rgba(90, 73, 206, 0.75);
 
   &:hover {
     background: var(--color-magical-hover);
-    box-shadow: 0 0 25px rgba(77, 181, 255, 0.4);
-    /* stronger glow */
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 1rem 2rem -0.75rem rgba(90, 73, 206, 0.85);
     color: var(--color-white);
-    transform: scale(1.05);
-    /* subtle pop */
+    transform: translateY(-2px);
   }
 }
 
@@ -250,7 +325,7 @@ img {
   }
 
   section > h2,
-  section > h5 {
+  .section__lede {
     padding: 0 1rem;
   }
 

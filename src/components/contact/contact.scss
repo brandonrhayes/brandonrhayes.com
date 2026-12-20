@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap");
+@use "../../styles/glass" as *;
 
 .container.contact__container {
   display: grid;
@@ -8,13 +8,11 @@
 }
 
 .contact__option {
-  background-color: var(--color-bg-variant);
+  @include glass(2rem);
+  @include glass-hover;
   padding: 1.5rem;
-  border-radius: 2rem;
   text-align: center;
   align-items: center;
-  border: 2px solid transparent;
-  transition: var(--transition);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -55,8 +53,6 @@
 }
 
 .contact__option:hover {
-  background: transparent;
-  border-color: var(--color-primary-variant);
   cursor: pointer;
 }
 

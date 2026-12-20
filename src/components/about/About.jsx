@@ -131,11 +131,8 @@ const About = () => {
   return (
     <>
       <section id="about">
-        <h5>
-          0→1 Product Leadership | AI/ML & Marketplace Platforms | $2M+ to
-          9-Figure Impact
-        </h5>
         <h2>About Brandon</h2>
+        <p className="section__lede">0→1 Product Leadership | AI/ML & Marketplace Platforms | $2M+ to 9-Figure Impact</p>
 
         <div className="container about__cards">
           <article className="about__card">

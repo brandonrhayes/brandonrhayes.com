@@ -4,11 +4,8 @@ import { AiOutlineCheck } from "react-icons/ai";
 const Services = () => {
   return (
     <section id="services">
-      <h5>
-        Helping teams grow through clarity, strategy, and momentum from 0 to
-        scale
-      </h5>
       <h2>Services</h2>
+      <p className="section__lede">Helping teams grow through clarity, strategy, and momentum from 0 to scale</p>
 
       <div className="container services__container">
         <article className="service">

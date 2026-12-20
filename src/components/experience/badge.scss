@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 .resume-badge__logo {
   display: flex;
   flex-direction: row;
@@ -11,48 +13,30 @@
   display: grid;
   width: 100%;
   height: 100%;
-  background-color: var(--color-bg-variant);
-  border-radius: 2rem;
+  @include glass(2rem);
+  @include glass-hover;
   text-align: center;
   align-items: center;
   justify-content: center;
   align-content: center;
-  border: 1px solid var(--color-bg-variant);
-
-  &:hover {
-    background: transparent;
-    box-shadow: 0 0 10px rgba(77, 181, 255, 0.2); /* stronger glow */
-    transform: scale(0.99); /* subtle pop */
-    cursor: default;
-  }
 }
 
 .linkedin-badge {
   display: flex;
   flex-direction: column;
   justify-content: space-between; /* push last element to bottom */
-  background-color: var(--color-bg-variant);
-  border-radius: 2rem;
+  @include glass(2rem);
+  @include glass-hover;
   text-align: left;
-  align-items: left;
-  border: 1px solid var(--color-bg-variant);
   width: 100%;
   height: 100%;
-
-  &:hover {
-    background: transparent;
-    transform: translateY(-0.5rem);
-    box-shadow: 0 0 10px rgba(77, 181, 255, 0.2); /* stronger glow */
-    transform: scale(0.99); /* subtle pop */
-    cursor: default;
-  }
 }
 
 .top-header {
-  background: var(--color-bg-variant);
+  background: rgba(255, 255, 255, 0.04);
   padding: 1rem;
   border-radius: 2rem 2rem 0 0;
-  box-shadow: 0 2rem 1rem rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .linkedin-badge__headshot {

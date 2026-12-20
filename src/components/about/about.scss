@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 .about__cards {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -7,18 +9,9 @@
 }
 
 .about__card {
-  background: var(--color-darkened-magical);
-  border-radius: 1rem;
+  @include glass(1.5rem);
   padding: 2rem;
   text-align: center;
-
-  &:hover {
-    background: transparent;
-    transform: translateY(-0.5rem);
-    box-shadow: 0 0 10px rgba(77, 181, 255, 0.2); /* stronger glow */
-    transform: scale(0.99); /* subtle pop */
-    cursor: default;
-  }
 
   & h5 {
     font-size: 1.2rem;
@@ -47,22 +40,13 @@
   text-align: left;
 
   p {
+    @include glass(1.25rem);
     display: flex;
     align-items: center;
-    background: var(--color-bg-variant);
-    border-left: 3px solid var(--color-primary);
-    border-radius: 0.5rem;
-    padding: 1.5rem;
+    padding: 1.75rem;
     font-size: 0.95rem;
     line-height: 1.6;
-    color: var(--color-white);
-
-    &:hover {
-      background: transparent;
-      transform: scale(0.99);
-      box-shadow: 0 0 10px rgba(77, 181, 255, 0.2);
-      cursor: default;
-    }
+    color: rgba(255, 255, 255, 0.9);
   }
 }
 
@@ -153,25 +137,22 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.5);
-  border: none;
+  @include glass(50%, $positioned: false);
+  background: rgba(20, 20, 45, 0.35);
   color: var(--color-white);
   font-size: 1.5rem;
   width: 3rem;
   height: 3rem;
-  border-radius: 50%;
   cursor: pointer;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(5px);
 
   &:hover {
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(20, 20, 45, 0.55);
     color: var(--color-primary);
-    transform: translateY(-50%) scale(1.1);
+    transform: translateY(-50%) scale(1.08);
   }
 
   &:active {
@@ -209,10 +190,9 @@
   display: flex;
   gap: 0.5rem;
   z-index: 10;
-  background: rgba(0, 0, 0, 0.3);
+  @include glass(2rem, $positioned: false);
+  background: rgba(20, 20, 45, 0.3);
   padding: 0.5rem 1rem;
-  border-radius: 2rem;
-  backdrop-filter: blur(5px);
 
   @media screen and (max-width: 800px) {
     bottom: 0.5rem;
@@ -327,16 +307,16 @@
   max-height: max-content;
 }
 
+/* The collapsed bio fades out with a mask rather than a navy overlay, so
+   the page's glow shows through instead of a solid band. */
+.paragraph:not(.expanded) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 98%);
+}
+
 .fade {
-  background: linear-gradient(
-    to bottom,
-    rgba(31, 31, 56, 0) 25%,
-    rgba(31, 31, 56, 1) 75%
-  );
-  height: 10rem;
+  height: 5rem;
   width: 100%;
-  margin-top: -5rem;
-  position: relative;
 }
 
 /* ================ MEDIA QUERIES (MEDIUM DEVICES) ================ */

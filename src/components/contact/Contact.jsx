@@ -7,8 +7,8 @@ import { FaLinkedinIn } from "react-icons/fa";
 const Contact = () => {
   return (
     <section id="contact">
-      <h5>A few ways to reach me</h5>
       <h2>Contact</h2>
+      <p className="section__lede">A few ways to reach me</p>
 
       <div className="container contact__container">
         <a

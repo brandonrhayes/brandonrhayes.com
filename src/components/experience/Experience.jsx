@@ -7,8 +7,8 @@ const Experience = () => {
     //https://www.youtube.com/watch?app=desktop&v=G-Cr00UYokU
     <div className="experience__container">
       <section id="experience">
-        <h5>A journey of endless curiosity</h5>
         <h2>Experience</h2>
+        <p className="section__lede">A journey of endless curiosity</p>
         <div className="experience-options">
           <LinkedInBadge />
           <ResumeBadge />
