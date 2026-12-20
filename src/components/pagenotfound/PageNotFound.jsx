@@ -18,7 +18,7 @@ const PageNotFound = () => {
           />
           <h1>404</h1>
           <h2 className="notfound-title">This page is missing in action</h2>
-          <p className="notfound-note">It's okay. Every explorer gets lost sometimes...</p>
+          <p className="notfound-note">It's okay, every explorer gets lost sometimes</p>
           <a href="/" className="btn btn-primary">
             Guide Me Home
           </a>
