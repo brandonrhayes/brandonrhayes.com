@@ -101,14 +101,33 @@ const About = () => {
     });
   };
 
-  useEffect(() => {
-    if (paused || hovering) return;
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
-    }, 5000);
+  // Autoplay. Any manual move (arrows, dots, swipe) holds it, and it resumes
+  // after the visitor leaves it alone for a while. A mouse over the
+  // carousel or keyboard focus in it also holds it. Each slide gets a full
+  // interval, so autoplay never fires right after a manual move.
+  const AUTOPLAY_MS = 5000;
+  const RESUME_AFTER_MS = 12000;
+  const [userPaused, setUserPaused] = useState(false);
+  const resumeTimerRef = useRef(null);
 
-    return () => clearInterval(interval);
-  }, [images.length, paused, hovering]);
+  const pauseAutoplay = () => {
+    setUserPaused(true);
+    clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(
+      () => setUserPaused(false),
+      RESUME_AFTER_MS,
+    );
+  };
+
+  useEffect(() => () => clearTimeout(resumeTimerRef.current), []);
+
+  useEffect(() => {
+    if (paused || userPaused || hovering) return;
+    const timer = setTimeout(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, AUTOPLAY_MS);
+    return () => clearTimeout(timer);
+  }, [currentIndex, paused, userPaused, hovering, images.length]);
 
   // Keep the current photo and both neighbours loaded.
   useEffect(() => {
@@ -124,21 +143,25 @@ const About = () => {
   }, [currentIndex, images.length]);
 
   const goToPrevious = () => {
+    pauseAutoplay();
     setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? images.length - 1 : prevIndex - 1,
     );
   };
 
   const goToNext = () => {
+    pauseAutoplay();
     setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
   };
 
   const goToSlide = (index) => {
+    pauseAutoplay();
     setCurrentIndex(index);
   };
 
   // Touch handlers for mobile swipe
   const handleTouchStart = (e) => {
+    pauseAutoplay();
     setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
   };
@@ -233,9 +256,14 @@ const About = () => {
           <div className="about__me-wrapper">
             <div
               className="about__me"
-              onMouseEnter={() => setHovering(true)}
-              onMouseLeave={() => setHovering(false)}
-              onFocus={() => setHovering(true)}
+              onPointerEnter={(e) =>
+                e.pointerType === "mouse" && setHovering(true)
+              }
+              onPointerLeave={() => setHovering(false)}
+              // Keyboard focus holds it; a mouse click's focus does not.
+              onFocus={(e) =>
+                e.target.matches(":focus-visible") && setHovering(true)
+              }
               onBlur={() => setHovering(false)}
             >
               <div className="about__carousel">
