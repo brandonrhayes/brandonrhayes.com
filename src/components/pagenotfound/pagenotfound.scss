@@ -6,23 +6,6 @@
   overflow: hidden;
 }
 
-/* The moose is a faint watermark centred behind the card: the frosted
-   glass blurs it, and its antlers show softly around the edges. A radial
-   mask fades the render's studio backdrop into the page. */
-.notfound-scene {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: min(68rem, 95vw);
-  height: auto;
-  transform: translate(-50%, -54%);
-  opacity: 0.22;
-  z-index: 0;
-  pointer-events: none;
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
-  mask-image: radial-gradient(closest-side, #000 55%, transparent);
-}
-
 .notfound::before {
   content: "";
   position: fixed;
@@ -63,6 +46,14 @@
     ),
     rgba(20, 20, 45, 0.45);
   padding: 3rem 2rem;
+  overflow: hidden;
+  isolation: isolate;
+
+  // Everything but the moose layer sits above it.
+  > :not(.notfound-card-moose) {
+    position: relative;
+    z-index: 1;
+  }
 
   h1 {
     color: var(--color-primary);
@@ -74,6 +65,22 @@
     font-size: clamp(1.4rem, 2vw, 1.7rem);
     color: var(--color-white);
   }
+}
+
+/* The moose inside the frost: softly blurred and faint, like something
+   seen through the glass. */
+.notfound-card-moose {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: blur(3px) saturate(1.2);
+  opacity: 0.28;
+  transform: scale(1.08);
+  z-index: 0;
+  pointer-events: none;
 }
 
 .notfound-note {
@@ -94,10 +101,6 @@
   pointer-events: none;
 }
 @media screen and (max-width: 600px) {
-  .notfound-scene {
-    width: 160vw;
-  }
-
   .notfound-content {
     padding: 2rem 1.5rem;
   }

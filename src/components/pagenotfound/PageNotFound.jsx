@@ -6,16 +6,16 @@ import SCENE_SM from '../../assets/images/moose-watermark-1200.webp';
 const PageNotFound = () => {
   return (
     <main className="notfound">
-      {/* The moose as a dim watermark behind the glass. */}
-      <img
-        className="notfound-scene"
-        src={SCENE_SM}
-        srcSet={`${SCENE_SM} 1200w, ${SCENE} 2400w`}
-        sizes="100vw"
-        alt=""
-      />
       <div className="page-notfound-wrapper">
         <div className="notfound-content">
+          {/* The moose is part of the frost: blurred and faint inside the card. */}
+          <img
+            className="notfound-card-moose"
+            src={SCENE_SM}
+            srcSet={`${SCENE_SM} 1200w, ${SCENE} 2400w`}
+            sizes="(min-width: 600px) 32rem, 90vw"
+            alt=""
+          />
           <h1>404</h1>
           <h2 className="notfound-title">This page is missing in action</h2>
           <p className="notfound-note">It's okay. Every explorer gets lost sometimes...</p>
