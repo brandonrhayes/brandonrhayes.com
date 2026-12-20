@@ -3,6 +3,7 @@ import GlassTooltip from "../tooltip/GlassTooltip";
 import "./footer.css";
 import { FaInstagram } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
+import { FaPaperPlane } from "react-icons/fa";
 import { FaTwitter } from "react-icons/fa";
 import { FaGoodreadsG } from "react-icons/fa";
 import { FaGithub } from "react-icons/fa";
@@ -58,6 +59,15 @@ const Footer = () => {
             rel="noreferrer"
           >
             <FaInstagram size={15} />
+          </a>
+        </GlassTooltip>
+        <GlassTooltip title="Email">
+          <a
+            href="mailto:hello@brandonrhayes.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FaPaperPlane size={15} />
           </a>
         </GlassTooltip>
         <GlassTooltip title="Connect on Twitter">
