@@ -1,14 +1,14 @@
 import "./about.scss";
 import { useState, useEffect, useRef } from "react";
-import ME2 from "../../assets/images/Brandon Takes CutandDry Atop Kilimanjaro.JPG";
-import ME3 from "../../assets/images/Brandon and Daniel at Conference in KC.PNG";
+import ME2 from "../../assets/images/brandon-kilimanjaro.jpg";
+import ME3 from "../../assets/images/brandon-kc-conference.jpg";
 import ME4 from "../../assets/images/Brandon Talk Data To Me Color.jpg";
-import ME5 from "../../assets/images/B on Smutwood.PNG";
-import ME6 from "../../assets/images/Brandon at IFMA running Sales.PNG";
-import ME7 from "../../assets/images/Brandon and Friends.JPG";
-import ME8 from "../../assets/images/Brandon Arms Crossed on Mountain.jpg";
-import ME9 from "../../assets/images/Brandon Moderating Panel.jpg";
-import ME10 from "../../assets/images/Brandon Heli Skiing.jpg";
+import ME5 from "../../assets/images/brandon-smutwood.jpg";
+import ME6 from "../../assets/images/brandon-ifma-sales.jpg";
+import ME7 from "../../assets/images/brandon-friends-lake.jpg";
+import ME8 from "../../assets/images/brandon-summit-arms-crossed.jpg";
+import ME9 from "../../assets/images/brandon-panel.jpg";
+import ME10 from "../../assets/images/brandon-heli-skiing.jpg";
 import TRAIN from "../../assets/images/brandon-train.jpg";
 import POWDER from "../../assets/images/brandon-powder.jpg";
 import HOCKEY from "../../assets/images/brandon-pond-hockey.jpg";
@@ -22,6 +22,8 @@ import {
   FaChevronRight,
   FaChevronDown,
   FaChevronUp,
+  FaPause,
+  FaPlay,
 } from "react-icons/fa";
 import { paragraph } from "./About_Me";
 
@@ -79,6 +81,14 @@ const About = () => {
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
   const [bioExpanded, setBioExpanded] = useState(false);
+  // Autoplay stops for reduced-motion users, while the pointer or focus is
+  // on the carousel, and for good once someone presses pause.
+  const [paused, setPaused] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [hovering, setHovering] = useState(false);
+  // Photos load as they come up rather than all 14 at once.
+  const [loaded, setLoaded] = useState(() => new Set([0, 1]));
   const bioToggleRef = useRef(null);
 
   const handleHideBio = () => {
@@ -91,14 +101,27 @@ const About = () => {
     });
   };
 
-  // Auto-play carousel (optional - can be disabled)
   useEffect(() => {
+    if (paused || hovering) return;
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
-    }, 5000); // Change image every 5 seconds
+    }, 5000);
 
     return () => clearInterval(interval);
-  }, [images.length]);
+  }, [images.length, paused, hovering]);
+
+  // Keep the current photo and both neighbours loaded.
+  useEffect(() => {
+    const n = images.length;
+    const wanted = [
+      currentIndex,
+      (currentIndex + 1) % n,
+      (currentIndex - 1 + n) % n,
+    ];
+    setLoaded((prev) =>
+      wanted.every((i) => prev.has(i)) ? prev : new Set([...prev, ...wanted]),
+    );
+  }, [currentIndex, images.length]);
 
   const goToPrevious = () => {
     setCurrentIndex((prevIndex) =>
@@ -147,7 +170,7 @@ const About = () => {
         <div className="container about__cards">
           <article className="about__card">
             <FaHandsHelping className="icon" />
-            <h5>Organizational Leadership</h5>
+            <h3 className="about__card-title">Organizational Leadership</h3>
             <small>
               {LifeLeadYears}+ years building products and teams. Led teams of
               20+ shipping products that scaled 500x. Presented platform
@@ -159,7 +182,7 @@ const About = () => {
           </article>
           <article className="about__card">
             <FaUserNinja className="icon" />
-            <h5>Product Management</h5>
+            <h3 className="about__card-title">Product Management</h3>
             <small>
               {PMYears}+ years shipping 0-to-1 products that generate revenue.
               Built AdTech platform from zero to $2M+ revenue. Drove 9-figure
@@ -171,7 +194,7 @@ const About = () => {
           </article>
           <article className="about__card">
             <FaMagic className="icon" />
-            <h5>Systems & Operations</h5>
+            <h3 className="about__card-title">Systems & Operations</h3>
             <small>
               {ageYears}+ years automating processes and scaling platforms.
               Architected platform primitives (RBAC, feature flags, dynamic
@@ -208,7 +231,13 @@ const About = () => {
 
         <div className="container about__container">
           <div className="about__me-wrapper">
-            <div className="about__me">
+            <div
+              className="about__me"
+              onMouseEnter={() => setHovering(true)}
+              onMouseLeave={() => setHovering(false)}
+              onFocus={() => setHovering(true)}
+              onBlur={() => setHovering(false)}
+            >
               <div className="about__carousel">
                 <div
                   className="about__carousel-container"
@@ -225,8 +254,10 @@ const About = () => {
                     >
                       <div className="about__me-image">
                         <img
-                          src={image.src}
+                          src={loaded.has(index) ? image.src : undefined}
                           alt={image.alt}
+                          loading="lazy"
+                          decoding="async"
                           style={
                             image.position
                               ? { objectPosition: image.position }
@@ -240,14 +271,24 @@ const About = () => {
 
                 {/* Indicator Dots */}
                 <div className="about__carousel-indicators">
+                  <button
+                    type="button"
+                    className="about__carousel-pause"
+                    onClick={() => setPaused((p) => !p)}
+                    aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+                  >
+                    {paused ? <FaPlay /> : <FaPause />}
+                  </button>
                   {images.map((_, index) => (
                     <button
+                      type="button"
                       key={index}
                       className={`about__carousel-indicator ${
                         index === currentIndex ? "active" : ""
                       }`}
                       onClick={() => goToSlide(index)}
-                      aria-label={`Go to slide ${index + 1}`}
+                      aria-label={`Show photo ${index + 1} of ${images.length}`}
+                      aria-current={index === currentIndex ? "true" : undefined}
                     />
                   ))}
                 </div>
@@ -255,6 +296,7 @@ const About = () => {
 
               {/* Navigation Buttons - Outside carousel to allow overflow */}
               <button
+                type="button"
                 className="about__carousel-btn about__carousel-btn--prev"
                 onClick={goToPrevious}
                 aria-label="Previous image"
@@ -262,6 +304,7 @@ const About = () => {
                 <FaChevronLeft />
               </button>
               <button
+                type="button"
                 className="about__carousel-btn about__carousel-btn--next"
                 onClick={goToNext}
                 aria-label="Next image"

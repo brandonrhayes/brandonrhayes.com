@@ -47,13 +47,13 @@ const RotatingQuote = () => {
 
     const quote = QUOTES[index]
     return (
-        <h5 className="message">
+        <p className="message">
             <span className={`message__quote${visible ? '' : ' message__quote--hidden'}`}>
                 {quote.lines.map((line) => (
                     <span className="message__line" key={line}>{line}</span>
                 ))}
             </span>
-        </h5>
+        </p>
     )
 }
 

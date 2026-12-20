@@ -1,10 +1,12 @@
+@use "../../styles/glass" as *;
+
 nav {
-    /* Liquid glass, matching src/styles/_glass.scss */
+    /* The shared glass, over a darker base so the icons stay legible
+       when the bar floats over the hero photos. */
+    @include glass(3rem, $positioned: false);
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)),
         rgba(20, 20, 45, 0.35);
-    box-shadow: var(--glass-shine), var(--glass-depth);
     width: max-content;
-    display: block;
     padding: 0.7rem 1.7rem;
     z-index: 2;
     position: fixed;
@@ -13,22 +15,6 @@ nav {
     bottom: 2rem;
     display: flex;
     gap: 0.8rem;
-    border-radius: 3rem;
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-}
-
-nav::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--glass-rim);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    pointer-events: none;
 }
 
 nav a {
@@ -38,9 +24,6 @@ nav a {
     display: flex;
     color: var(--color-light);
     font-size: 1.1rem;
-}
-
-nav a {
     transition: background-color var(--glass-ease), color var(--glass-ease);
 }
 

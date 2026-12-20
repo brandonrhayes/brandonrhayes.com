@@ -1,6 +1,6 @@
 import "./badge.scss";
 import linkedinLogo from "../../assets/Logos/linkedin-white.webp";
-import headshot from "../../assets/images/BRANDONRHAYES BW Headshot.JPG";
+import headshot from "../../assets/images/brandon-headshot-bw.jpg";
 
 const LinkedInBadge = () => {
   return (

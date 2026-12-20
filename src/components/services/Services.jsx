@@ -41,7 +41,7 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <h5>Results-driven engagement, scoped to your needs</h5>
+            <p className="preaction__text">Results-driven engagement, scoped to your needs</p>
           </div>
 
           <div className="action">
@@ -84,7 +84,7 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <h5>Results-driven engagement, scoped to your needs</h5>
+            <p className="preaction__text">Results-driven engagement, scoped to your needs</p>
           </div>
 
           <div className="action">
@@ -127,7 +127,7 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <h5>Flexible engagement</h5>
+            <p className="preaction__text">Flexible engagement</p>
           </div>
 
           <div className="action">

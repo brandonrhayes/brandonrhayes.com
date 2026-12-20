@@ -32,7 +32,7 @@
   font-weight: 600;
 }
 
-.contact__option h5 {
+.contact__option-detail {
   font-size: 0.9rem;
   color: var(--color-light);
   font-weight: 400;
@@ -93,7 +93,7 @@
       font-size: 1rem;
     }
 
-    & h5 {
+    & .contact__option-detail {
       font-size: 0.75rem;
     }
   }

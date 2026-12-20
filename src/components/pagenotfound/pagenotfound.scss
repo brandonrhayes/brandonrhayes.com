@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 .page-notfound-wrapper {
   position: relative;
   min-height: 100vh;
@@ -9,10 +11,29 @@
   text-align: center;
 }
 
-/* Content stays above the logo */
+/* Content sits on a glass card above the photo. */
 .notfound-content {
-  position: relative;
+  @include glass(2rem);
   z-index: 2;
+  width: min(32rem, 90vw);
+  padding: 3rem 2rem;
+
+  h1 {
+    color: var(--color-primary);
+    line-height: 1.1;
+  }
+
+  h3 {
+    margin-top: 0.5rem;
+  }
+}
+
+.notfound-note {
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-light);
+  margin: 0.5rem 0 1rem;
 }
 
 /* Fixed logo truly stuck to viewport bottom-right */

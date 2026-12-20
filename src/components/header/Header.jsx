@@ -8,13 +8,13 @@ const Header = () => {
     <>
       <header>
         <div className="container header__container">
-          <h4>Senior Product Manager · 0→1, AI/ML &amp; Marketplace Platforms</h4>
+          <p className="header__role">Senior Product Manager · 0→1, AI/ML &amp; Marketplace Platforms</p>
           <h1>Brandon Hayes</h1>
-          <h5 className="text-light">Explorer • Builder • Leader</h5>
-          <h6 className="text-light">
+          <p className="header__traits text-light">Explorer • Builder • Leader</p>
+          <p className="header__mission text-light">
             A Canadian who builds with intent, always aiming to move the world
             forward
-          </h6>
+          </p>
           <CTA />
 
           <div className="me">
