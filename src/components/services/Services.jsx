@@ -103,7 +103,7 @@ const Services = () => {
           <ul className="service__list">
             <li>
               <AiOutlineCheck className="service__list-icon" />
-              <p>Strategy audits that find what's capping your growth</p>
+              <p>Strategy audits that find what&apos;s capping your growth</p>
             </li>
             <li>
               <AiOutlineCheck className="service__list-icon" />
