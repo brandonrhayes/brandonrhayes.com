@@ -1,0 +1,82 @@
+// The moose's journey: three renders down the page (mountain, the chrome
+// "O", then the lake in the footer). Each is shown whole and melts into the
+// navy at its top and bottom edges.
+
+$feather: linear-gradient(
+  to bottom,
+  transparent 0%,
+  rgba(0, 0, 0, 0.35) 12%,
+  #000 30%,
+  #000 72%,
+  transparent 100%
+);
+
+.scene {
+  position: relative;
+  width: 100%;
+  margin: 6rem 0 -2rem;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.scene__glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(40px) saturate(1.2);
+  opacity: 0.35;
+  transform: scale(1.1);
+  -webkit-mask-image: $feather;
+  mask-image: $feather;
+  pointer-events: none;
+}
+
+.scene__image {
+  position: relative;
+  width: min(100%, 1800px);
+  height: auto;
+  margin: 0 auto;
+  -webkit-mask-image: $feather;
+  mask-image: $feather;
+}
+
+// Wider than the render: soften its side edges into the glow.
+@media screen and (min-width: 1801px) {
+  .scene__image {
+    -webkit-mask-image: $feather,
+      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: $feather,
+      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+// The page's one scroll-linked moment: the scene drifts slower than the
+// page and settles as it crosses the screen, like looking out a window.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene__image {
+      animation: scene-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes scene-drift {
+  from {
+    transform: translateY(-5%) scale(1.03);
+  }
+  to {
+    transform: translateY(5%) scale(1);
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .scene {
+    margin: 3rem 0 -1rem;
+  }
+}
