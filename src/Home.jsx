@@ -27,28 +27,30 @@ const Home = () => {
       <Particles />
       <Header />
       <Nav />
-      <About />
-      <Scene
-        first={{
-          src: SCENE_MOUNTAIN,
-          srcSmall: SCENE_MOUNTAIN_SM,
-          alt: "BRANDON in 3D letters, a low-poly moose standing in front of a mountain",
-        }}
-        second={{
-          src: SCENE_TORUS,
-          srcSmall: SCENE_TORUS_SM,
-          alt: "BRANDON in 3D letters, the moose now perched in the chrome O",
-        }}
-      />
-      <Experience />
-      <Testimonials />
-      <Services />
-      <Contact />
-      <div className="brandon__text">
-        <img className="brandon__text-field" src={BRANDONFIELD} alt="" />
-        <img className="brandon__text-haze" src={BRANDONTEXT} alt="" />
-        <img className="brandon__text-image" src={BRANDONTEXT} alt="Brandon" />
-      </div>
+      <main>
+        <About />
+        <Scene
+          first={{
+            src: SCENE_MOUNTAIN,
+            srcSmall: SCENE_MOUNTAIN_SM,
+            alt: "BRANDON in 3D letters, a low-poly moose standing in front of a mountain",
+          }}
+          second={{
+            src: SCENE_TORUS,
+            srcSmall: SCENE_TORUS_SM,
+            alt: "BRANDON in 3D letters, the moose now perched in the chrome O",
+          }}
+        />
+        <Experience />
+        <Testimonials />
+        <Services />
+        <Contact />
+        <div className="brandon__text">
+          <img className="brandon__text-field" src={BRANDONFIELD} alt="" />
+          <img className="brandon__text-haze" src={BRANDONTEXT} alt="" />
+          <img className="brandon__text-image" src={BRANDONTEXT} alt="Brandon" />
+        </div>
+      </main>
       <Footer />
     </>
   );
