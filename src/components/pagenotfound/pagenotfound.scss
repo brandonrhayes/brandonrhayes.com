@@ -75,7 +75,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center; // the image is cropped with the moose at its centre
   filter: blur(3px) saturate(1.2);
   opacity: 0.28;
   transform: scale(1.08);
