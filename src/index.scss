@@ -27,14 +27,14 @@
   );
   --color-magical: linear-gradient(
     45deg,
-    #4db5ff 0%,
+    var(--color-primary) 0%,
     #7f5aff 45%,
     #2d0e55 90%,
     #2d0e55 100%
   );
   --color-magical-hover: linear-gradient(
     45deg,
-    #4db5ff 0%,
+    var(--color-primary) 0%,
     #8c6aff 45%,
     #3b0f66 90%,
     #3b0f66 100%
@@ -66,6 +66,7 @@
   --glass-ease: 450ms cubic-bezier(0.16, 1, 0.3, 1);
 
   --transition: all 400ms ease;
+  --radius-panel: 2rem;
   --container-width-lg: 75%;
   --container-width-md: 86%;
   --container-width-sm: 90%;

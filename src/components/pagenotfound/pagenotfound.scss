@@ -35,7 +35,7 @@
 
 /* Content sits on a glass card above the photo. */
 .notfound-content {
-  @include glass(2rem);
+  @include glass(var(--radius-panel));
   z-index: 2;
   width: min(32rem, 90vw);
   // A touch darker than panel glass: the scene behind is bright.

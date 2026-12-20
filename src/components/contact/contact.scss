@@ -8,7 +8,7 @@
 }
 
 .contact__option {
-  @include glass(2rem);
+  @include glass(var(--radius-panel));
   @include glass-hover;
   padding: 1.5rem;
   text-align: center;

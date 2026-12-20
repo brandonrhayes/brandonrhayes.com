@@ -13,7 +13,7 @@
   display: grid;
   width: 100%;
   height: 100%;
-  @include glass(2rem);
+  @include glass(var(--radius-panel));
   @include glass-hover;
   text-align: center;
   align-items: center;
@@ -25,7 +25,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between; /* push last element to bottom */
-  @include glass(2rem);
+  @include glass(var(--radius-panel));
   @include glass-hover;
   text-align: left;
   width: 100%;
@@ -35,7 +35,7 @@
 .top-header {
   background: rgba(255, 255, 255, 0.04);
   padding: 1rem;
-  border-radius: 2rem 2rem 0 0;
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
