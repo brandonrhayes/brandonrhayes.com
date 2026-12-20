@@ -5,7 +5,7 @@ Claude, Cursor and Grok all edit this repo. Read this file before you start. If 
 ## Stack
 
 - Vite + React + SCSS. Build with `npm run build`, output goes to `build/`.
-- No test suite and no linter. The build is the gate.
+- No test suite. ESLint runs on pull requests and does not fail the job yet. The build is the gate.
 - `master` is the default branch. GitHub Pages deploys every push to `master`.
 
 ## Before you start
