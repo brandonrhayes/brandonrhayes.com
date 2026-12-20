@@ -4,7 +4,7 @@ const CTA = () => {
   return (
     <div className="cta">
       <a href="#contact" className="btn btn-magical">
-        Let's Talk
+        Book a call
       </a>
     </div>
   );
