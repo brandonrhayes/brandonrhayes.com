@@ -8,7 +8,12 @@ import {
   FaCloudDownloadAlt,
   FaUserNinja,
   FaChevronDown,
+  FaPause,
+  FaPlay,
 } from "react-icons/fa";
+
+// Letters are long, so each one stays up for 9 seconds.
+const AUTOPLAY_MS = 9000;
 
 // The scrollable letter text with a fade that follows the scroll.
 // Defined outside Recommendations so a slide change does not remount it
@@ -94,6 +99,15 @@ const Recommendations = () => {
   const cardRef = useRef(null);
   const total = testimonials.length;
   const [cardWidth, setCardWidth] = useState(0);
+  const sectionRef = useRef(null);
+  // Autoplay, like the About photos: off for reduced motion, held while the
+  // pointer or focus is on the carousel or it is off screen, and stopped for
+  // good by the pause button.
+  const [paused, setPaused] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [hovering, setHovering] = useState(false);
+  const [inView, setInView] = useState(false);
 
   // Measure card width dynamically including margin/gap
   useEffect(() => {
@@ -109,21 +123,46 @@ const Recommendations = () => {
     return () => window.removeEventListener("resize", updateWidth);
   }, []); // empty deps, refs are stable
 
-  const prevSlide = () =>
-    setCurrentIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
-  const nextSlide = () =>
-    setCurrentIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
   const goToSlide = (index) => {
     setCurrentIndex(index);
-    // On touch layouts the track scrolls natively; move it to the card.
-    if (window.innerWidth <= 1024) {
-      trackRef.current?.children[index]?.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    }
+    // On touch layouts the cards scroll natively: scroll that row to the
+    // card, sideways only, so the page itself never moves.
+    const track = trackRef.current;
+    const card = track?.children[index];
+    if (!card || window.innerWidth > 1024) return;
+    const scroller =
+      track.scrollWidth > track.clientWidth ? track : track.parentElement;
+    scroller.scrollTo({
+      left: card.offsetLeft - (scroller.clientWidth - card.offsetWidth) / 2,
+      behavior: "smooth",
+    });
   };
+  const prevSlide = () =>
+    goToSlide(currentIndex === 0 ? total - 1 : currentIndex - 1);
+  const nextSlide = () =>
+    goToSlide(currentIndex === total - 1 ? 0 : currentIndex + 1);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || hovering || !inView) return;
+    const timer = setTimeout(
+      () => goToSlide(currentIndex === total - 1 ? 0 : currentIndex + 1),
+      AUTOPLAY_MS,
+    );
+    return () => clearTimeout(timer);
+    // goToSlide only reads refs and the index passed in.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIndex, paused, hovering, inView, total]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -152,8 +191,15 @@ const Recommendations = () => {
 
         {/* Carousel Wrapper */}
         <div
+          ref={sectionRef}
           className="recommendations__carousel-wrapper"
           style={{ position: "relative" }}
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
+          onFocus={() => setHovering(true)}
+          onBlur={() => setHovering(false)}
+          // A touch means someone is reading or swiping: stop moving.
+          onTouchStart={() => setHovering(true)}
         >
           {/* Carousel Track */}
           <div className="recommendations__carousel">
@@ -249,6 +295,14 @@ const Recommendations = () => {
 
         {/* Dots */}
         <div className="recommendations__dots">
+          <button
+            type="button"
+            className="recommendations__pause"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? "Play testimonials" : "Pause testimonials"}
+          >
+            {paused ? <FaPlay /> : <FaPause />}
+          </button>
           {testimonials.map((rec, index) => (
             <button
               type="button"

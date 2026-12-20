@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { FaPause, FaPlay } from "react-icons/fa";
 import "./header.scss";
 // Each photo is pre-cropped to the window's 6:7 shape so the shoulders
 // reach both edges and the cut-out runs off the bottom of the frame.
@@ -14,19 +13,20 @@ const images = [
 function ImageSwitcher() {
   const [isHovered, setIsHovered] = useState(false);
   const [currentImage, setCurrentImage] = useState(0);
-  // Rotation stops for reduced-motion users and once someone presses pause.
-  const [paused, setPaused] = useState(
+  // No controls on the hero: it rotates on its own, holds while hovered,
+  // and stays still for reduced-motion users.
+  const [reducedMotion] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
 
-  // Rotate every 4 seconds unless paused or hovered.
+  // Rotate every 4 seconds unless hovered.
   useEffect(() => {
-    if (paused || isHovered) return;
+    if (reducedMotion || isHovered) return;
     const interval = setInterval(() => {
       setCurrentImage((prev) => (prev + 1) % images.length);
     }, 4000);
     return () => clearInterval(interval);
-  }, [paused, isHovered]);
+  }, [reducedMotion, isHovered]);
 
   const handleMouseEnter = () => {
     setIsHovered(true);
@@ -50,29 +50,6 @@ function ImageSwitcher() {
           }`}
         />
       ))}
-
-      <div className="header-image-indicators">
-        <button
-          type="button"
-          className="header-image-pause"
-          onClick={() => setPaused((p) => !p)}
-          aria-label={paused ? "Play photo rotation" : "Pause photo rotation"}
-        >
-          {paused ? <FaPlay /> : <FaPause />}
-        </button>
-        {images.map((image, index) => (
-          <button
-            type="button"
-            key={index}
-            className={`header-image-indicator ${
-              index === currentImage ? "active" : ""
-            }`}
-            onClick={() => setCurrentImage(index)}
-            aria-label={`Show photo ${index + 1} of ${images.length}`}
-            aria-current={index === currentImage ? "true" : undefined}
-          />
-        ))}
-      </div>
     </div>
   );
 }
