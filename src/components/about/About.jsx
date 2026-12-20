@@ -209,7 +209,7 @@ const About = () => {
             <FaMagic className="icon" />
             <h3 className="about__card-title">Systems & Operations</h3>
             <small>
-              {ageYears}+ years automating processes and scaling platforms. I designed the platform building blocks (permissions, feature flags, dynamic schemas) that took one template to 10K+ requirements. Design systems cut defect rates by 60%, and automation saved 50%+ of staff time. I know what breaks when a product grows, so I build for it early.
+              {ageYears}+ years automating processes and scaling platforms. I designed the platform building blocks (permissions, feature flags, dynamic schemas) that took one template to 10K+ requirements. Design systems cut defect rates by 60%, and automation saved 50%+ of staff time. I turned 10+ scattered feedback streams into one scored backlog. I know what breaks when a product grows, so I build for it early.
             </small>
           </article>
         </div>
@@ -229,7 +229,7 @@ const About = () => {
               A solution that delights customers but breaks finance, legal or a legacy system is a delayed failure. I've spent as much time in compliance and systems conversations as in user interviews.
             </p>
             <p>
-              Every launch has a second and third effect. Before I ship, I ask who gets more support tickets, which metric starts getting gamed, and what the team will have to maintain a year from now. The feature is the first effect. The rest decide whether it works.
+              Every launch has a second and third effect. Before I ship, I ask who gets more support tickets, which metric starts getting gamed, and what the team will have to maintain a year from now. The feature is the first effect. The rest decide whether it works. Letting teams choose when a daily digest arrived cut opt-outs by almost two-thirds.
             </p>
           </div>
         </div>

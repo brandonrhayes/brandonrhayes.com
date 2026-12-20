@@ -19,7 +19,7 @@ I'm a product leader drawn to problems where defining the problem is half the wo
 
 I focus on product-led growth, marketplace dynamics and the architecture behind multi-tenant platforms.
 
-Most AI features are a model looking for a job. Before I put a model in a product, I want to know what decision someone is making, what they're missing, and what happens when we get it wrong. The hard work is usually the data and the judgement, not the model.
+Most AI features are a model looking for a job. Before I put a model in a product, I want to know what decision someone is making, what they're missing, and what happens when we get it wrong. The hard work is usually the data and the judgement, not the model. My most recent AI agent went from concept to gated production in 13 weeks, with a golden test set and LLM judges deciding when it was ready.
 
 My favourite part of leading is watching people grow past what they thought they could do. I want the engineer closest to a problem to have enough context to challenge me, and enough trust to do it out loud.
 
