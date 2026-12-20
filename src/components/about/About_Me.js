@@ -1,27 +1,28 @@
 export const paragraph = 
-`I grew up in Southwestern Ontario, Canada, where mornings began with "glass": a perfectly still lake begging to be skied across. Waves crashing, sand in my Red Wings, endless laughter with friends and family. A beautiful life, yet something inside me refused to settle. It wasn't enough for a restless kid who wanted to understand the world, and push against it.
+`I once triggered an avalanche in the Canadian Rockies, and outran it. Seven months after ACL surgery, I stood on the summit of Kilimanjaro. Somewhere along the way I slept in an igloo and drove a passenger train through Sri Lanka.
 
-That restlessness became fuel. I summited Kilimanjaro seven months after ACL surgery. I drove a passenger train through Sri Lanka. I triggered (and outran) an avalanche in the Rockies. I slept in an igloo. Each challenge taught me grit, focus, and how to change the plan.
+The place that humbled me most was the lake I grew up on.
 
-Weeks of unexplained illness left me weak, broken, stripped of confidence in University.
-I uncontrollably lost 35 pounds.
-My body was failing. For the first time, I understood fragility. I understood how much we need each other.
-The diagnosis? A parasitic disease from the same waters I worshipped as a kid.
-Nine weeks of suffering. Nine weeks that changed me more than any summit.
-I walked out humbled, grounded, and with deep respect for the fragility we all share.
+I grew up in southwestern Ontario, Canada, where the best summer mornings began with one word: "glass." A lake so still you wanted to be the first to ski across it. Waves on the shore, sand in my Red Wings, and the laughter that comes from growing up around good people.
 
-Now I know my health comes first, and that I need other people.
+It was a good childhood, and I was curious about everything past the shoreline. I wanted to know how the world worked and how far I could push myself.
 
-Professionally, I've carried those lessons into product leadership. For several years I've worked on new products with little to go on. I've grown AI and marketplace products into businesses worth millions.
+At university, I found the limit. Over nine weeks I lost 35 pounds without trying. My strength went, and my confidence went with it. For weeks I had no idea why my body was failing.
 
-Most AI features are a model looking for a job. I start with the problem and ask if a model is even the right tool. The useful work is usually the data and the judgment, not the model.
+The diagnosis was a parasitic infection from the same water I grew up in.
 
-I work on marketplace products, on product-led growth, and on problems that keep shifting.
+Until then, I measured strength by what I could do on my own. Those nine weeks showed me how much of mine came from other people. They changed how I treat my health and how I show up for the people around me.
 
-My favourite part? Watching people get better at the work. A clear product, a clear process, and a team that knows what to do next.
+I still go after hard things. I'm more careful about which ones get my time.
 
-I care more about being clear than sounding impressive. Stoicism keeps me grounded.
+I'm a product leader drawn to problems where defining the problem is half the work. I've spent most of my career building products from scratch and growing B2B software and marketplaces into multimillion-dollar businesses.
 
-I chase adventures, build products, and invest in others because life gets better when you do the work and bring people with you.
+I focus on product-led growth, marketplace dynamics and the architecture behind multi-tenant platforms.
 
-If you're building something new, exploring big ideas, or looking for a conversation over coffee, let's connect. I want to hear your story, too.`;
+Most AI features are a model looking for a job. Before I put a model in a product, I want to know what decision someone is making, what they're missing, and what happens when we get it wrong. The hard work is usually the data and the judgement, not the model. My most recent AI agent went from concept to gated production in 13 weeks, with a golden test set and LLM judges deciding when it was ready.
+
+My favourite part of leading is watching people grow past what they thought they could do. I want the engineer closest to a problem to have enough context to challenge me, and enough trust to do it out loud.
+
+Stoicism shapes how I live: accept what's real, hold myself to a high bar, and give other people grace, especially when it's hard. I'm ambitious because I value freedom to choose my work, spend time with people I love, and follow my curiosity.
+
+If you're building something new, questioning an assumption most people accept, or have a good story, I'd like to hear it. I'll make the coffee.`;

@@ -7,7 +7,7 @@ const ResumeBadge = () => {
     <a href={CV} download className="resume-badge">
       <div className="resume-badge__logo">
         <FaFileDownload />
-        <p>Resume</p>
+        <p>Résumé</p>
       </div>
     </a>
   );

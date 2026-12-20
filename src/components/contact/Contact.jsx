@@ -20,8 +20,8 @@ const Contact = () => {
           <article className="contact__option">
             <FaRegCalendarPlus className="contact__option-icon" />
             <h3>Schedule a Conversation</h3>
-            <p className="contact__option-detail">Video or In-person</p>
-            <span className="contact__option-cta">Find a Time</span>
+            <p className="contact__option-detail">Video or in person</p>
+            <span className="contact__option-cta">Find a time</span>
           </article>
         </a>
 
@@ -35,7 +35,7 @@ const Contact = () => {
             <FaLinkedinIn className="contact__option-icon" />
             <h3>LinkedIn</h3>
             <p className="contact__option-detail">brandonrhayes</p>
-            <span className="contact__option-cta">Connect with Me</span>
+            <span className="contact__option-cta">Connect with me</span>
           </article>
         </a>
 
@@ -49,7 +49,7 @@ const Contact = () => {
             <FaInstagram className="contact__option-icon" />
             <h3>Follow Along</h3>
             <p className="contact__option-detail">Behind the scenes</p>
-            <span className="contact__option-cta">DM Me</span>
+            <span className="contact__option-cta">DM me</span>
           </article>
         </a>
 
@@ -63,7 +63,7 @@ const Contact = () => {
             <FaPaperPlane className="contact__option-icon" />
             <h3>Email</h3>
             <p className="contact__option-detail">hello@brandonrhayes.com</p>
-            <span className="contact__option-cta">Email Me</span>
+            <span className="contact__option-cta">Email me</span>
           </article>
         </a>
       </div>

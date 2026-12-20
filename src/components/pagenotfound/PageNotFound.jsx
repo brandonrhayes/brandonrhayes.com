@@ -20,7 +20,7 @@ const PageNotFound = () => {
           <h2 className="notfound-title">This page is missing in action</h2>
           <p className="notfound-note">It's okay, every explorer gets lost sometimes</p>
           <a href="/" className="btn btn-primary">
-            Guide Me Home
+            Guide me home
           </a>
         </div>
       </div>
