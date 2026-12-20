@@ -3,11 +3,13 @@ import { useState, useEffect, useRef } from "react";
 import ME1 from "../../assets/images/Brandon On Site.PNG";
 import ME2 from "../../assets/images/Brandon Takes CutandDry Atop Kilimanjaro.JPG";
 import ME3 from "../../assets/images/Brandon and Daniel at Conference in KC.PNG";
-import ME4 from "../../assets/images/Brandon Talk Data To Me.jpg";
+import ME4 from "../../assets/images/Brandon Talk Data To Me Color.jpg";
 import ME5 from "../../assets/images/B on Smutwood.PNG";
 import ME6 from "../../assets/images/Brandon at IFMA running Sales.PNG";
 import ME7 from "../../assets/images/Brandon and Friends.JPG";
 import ME8 from "../../assets/images/Brandon Arms Crossed on Mountain.jpg";
+import ME9 from "../../assets/images/Brandon Moderating Panel.jpg";
+import ME10 from "../../assets/images/Brandon Heli Skiing.jpg";
 import {
   FaUserNinja,
   FaMagic,
@@ -51,8 +53,14 @@ const About = () => {
     { src: ME1, alt: "Professional headshot" },
     { src: ME2, alt: "Kilimanjaro" },
     { src: ME3, alt: "Conference in KC" },
-    { src: ME4, alt: "Talk data to me" },
+    {
+      src: ME9,
+      alt: "Moderating a panel of restaurant operators",
+      position: "0% 50%",
+    },
+    { src: ME4, alt: "Talk data to me", position: "50% 15%" },
     { src: ME5, alt: "Smutwood" },
+    { src: ME10, alt: "Heli-skiing with a friend in the mountains" },
     { src: ME6, alt: "Running Sales at IFMA" },
     { src: ME7, alt: "Friends" },
     { src: ME8, alt: "Arms crossed on a mountain summit" },
@@ -209,7 +217,15 @@ const About = () => {
                       }`}
                     >
                       <div className="about__me-image">
-                        <img src={image.src} alt={image.alt} />
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          style={
+                            image.position
+                              ? { objectPosition: image.position }
+                              : undefined
+                          }
+                        />
                       </div>
                     </div>
                   ))}
