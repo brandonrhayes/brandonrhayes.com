@@ -9,7 +9,7 @@ function ImageSwitcher() {
   const intervalRef = useRef(null);
 
   const images = [
-    { src: ME1, alt: "Me on top of EEOR" },
+    { src: ME1, alt: "Me on top of EEOR", zoomed: true },
     { src: ME2, alt: "Brandon on site" },
   ];
 
@@ -61,7 +61,9 @@ function ImageSwitcher() {
           key={index}
           src={image.src}
           alt={image.alt}
-          className={`header-image ${index === currentImage ? "active" : ""} ${
+          className={`header-image ${
+            image.zoomed ? "header-image--zoomed" : ""
+          } ${index === currentImage ? "active" : ""} ${
             isHovered ? "hovered" : ""
           }`}
         />

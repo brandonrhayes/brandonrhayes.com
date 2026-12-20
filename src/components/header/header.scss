@@ -48,7 +48,18 @@ header {
 
 /* ====================== ME ====================== */
 .me {
-  background: linear-gradient(var(--color-primary), transparent);
+  /* Frosted glass: a softer tint of --color-primary over a blurred sky,
+     with a thin light rim so the edge stays crisp. */
+  background: linear-gradient(
+    rgba(77, 181, 255, 0.38),
+    rgba(77, 181, 255, 0.06) 70%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(8px) saturate(1.25);
+  backdrop-filter: blur(8px) saturate(1.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 40px rgba(77, 181, 255, 0.18);
   width: 30rem;
   height: 35rem;
   position: absolute;
@@ -91,6 +102,18 @@ header {
 .image-container:hover .header-image.active,
 .image-container .header-image.active.hovered {
   transform: scale(1.25) translateY(-1rem);
+}
+
+/* The mountain photo is a wider shot: zoom in around the face so it
+   matches the head-and-shoulders framing of the other photo. */
+.image-container .header-image--zoomed {
+  transform-origin: 48% 12%;
+  transform: scale(2.13);
+}
+
+.image-container:hover .header-image--zoomed.active,
+.image-container .header-image--zoomed.active.hovered {
+  transform: scale(2.3);
 }
 
 /* Indicator dots */
@@ -177,6 +200,15 @@ header {
   .image-container:hover .header-image.active,
   .image-container .header-image.active.hovered {
     transform: scale(1.3) translateY(-0.5rem);
+  }
+
+  .image-container .header-image--zoomed {
+    transform: scale(1.95);
+  }
+
+  .image-container:hover .header-image--zoomed.active,
+  .image-container .header-image--zoomed.active.hovered {
+    transform: scale(2.2);
   }
 
   .header-image-indicators {
