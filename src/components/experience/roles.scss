@@ -1,0 +1,72 @@
+@use "../../styles/glass" as *;
+
+.roles {
+  @include glass(var(--radius-panel));
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0.5rem 1.5rem;
+}
+
+.roles__row {
+  display: grid;
+  grid-template-columns: 11rem 1fr auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.roles__company {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-white);
+}
+
+.roles__title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.roles__brands {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--color-light);
+}
+
+.roles__years {
+  font-size: 0.9rem;
+  color: var(--color-light);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.roles__earlier {
+  max-width: 700px;
+  text-align: left;
+  margin: 0.75rem auto 2rem;
+  padding: 0 1.5rem;
+  font-size: 0.85rem;
+  color: var(--color-light);
+}
+
+@media screen and (max-width: 600px) {
+  .roles {
+    padding: 0.25rem 1.1rem;
+  }
+
+  .roles__row {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.15rem;
+  }
+
+  .roles__title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
