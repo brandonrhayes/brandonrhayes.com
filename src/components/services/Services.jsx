@@ -5,7 +5,7 @@ const Services = () => {
   return (
     <section id="services">
       <h2>Services</h2>
-      <p className="section__lede">Helping teams grow through clarity, strategy, and momentum from 0 to scale</p>
+      <p className="section__lede">I help a team pick the problem, ship a product, or decide what to stop.</p>
 
       <div className="container services__container">
         <article className="service">
@@ -41,13 +41,13 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <h5>Results-driven engagement, scoped to your needs</h5>
+            <h5>You leave with a roadmap tied to a problem customers already have.</h5>
           </div>
 
           <div className="action">
             <a href="#contact" className="btn btn-magical">
               {" "}
-              Let's Talk
+              Plan the roadmap
             </a>
           </div>
         </article>
@@ -84,13 +84,13 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <h5>Results-driven engagement, scoped to your needs</h5>
+            <h5>You leave with a first version in market and a plan for the next one.</h5>
           </div>
 
           <div className="action">
             <a href="#contact" className="btn btn-magical">
               {" "}
-              Let's Talk
+              Scope a build
             </a>
           </div>
         </article>
@@ -127,13 +127,13 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <h5>Flexible engagement</h5>
+            <h5>You leave with a call on what to build, what to stop, and who owns it.</h5>
           </div>
 
           <div className="action">
             <a href="#contact" className="btn btn-magical">
               {" "}
-              Let's Talk
+              Ask for advice
             </a>
           </div>
         </article>
