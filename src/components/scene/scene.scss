@@ -1,0 +1,125 @@
+// The moose's journey in one spot: the moose in front of the mountain blends
+// into the moose perched in the chrome "O", then the footer ends on the
+// lake. Shown whole, melting into the navy at its top and bottom edges.
+
+$feather: linear-gradient(
+  to bottom,
+  transparent 0%,
+  rgba(0, 0, 0, 0.35) 12%,
+  #000 30%,
+  #000 72%,
+  transparent 100%
+);
+
+.scene {
+  position: relative;
+  width: 100%;
+  margin: 6rem 0 -2rem;
+  // clip, not hidden: hidden would make this its own scroll container and
+  // the scroll-driven animations would track it instead of the page.
+  overflow: hidden;
+  overflow: clip;
+  line-height: 0;
+}
+
+.scene__glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(40px) saturate(1.2);
+  opacity: 0.35;
+  transform: scale(1.1);
+  -webkit-mask-image: $feather;
+  mask-image: $feather;
+  pointer-events: none;
+}
+
+.scene__frame {
+  position: relative;
+  width: min(100%, 1800px);
+  margin: 0 auto;
+  -webkit-mask-image: $feather;
+  mask-image: $feather;
+}
+
+.scene__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene__image--over {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+// Fallback: the scene swaps each time it scrolls back into view.
+.scene--swapped .scene__image--over {
+  opacity: 0;
+}
+
+// Wider than the render: soften its side edges into the glow.
+@media screen and (min-width: 1801px) {
+  .scene__frame {
+    -webkit-mask-image: $feather,
+      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: $feather,
+      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+// Scroll drives it: the scene drifts slower than the page, and just past
+// the middle of the screen the moose leaves the mountain for the "O".
+// Scrolling back up brings it home.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene__frame {
+      animation: scene-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .scene__image--over {
+      transition: none;
+      animation: scene-blend linear both;
+      animation-timeline: view();
+      animation-range: cover 46% cover 64%;
+    }
+  }
+}
+
+@keyframes scene-drift {
+  from {
+    transform: translateY(-5%) scale(1.03);
+  }
+  to {
+    transform: translateY(5%) scale(1);
+  }
+}
+
+@keyframes scene-blend {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__image--over {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .scene {
+    margin: 3rem 0 -1rem;
+  }
+}
