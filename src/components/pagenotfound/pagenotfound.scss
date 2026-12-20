@@ -6,18 +6,21 @@
   overflow: hidden;
 }
 
-/* The moose fills the page at half opacity, like a watermark, so the
-   glass card has something to refract. A navy wash keeps text readable. */
+/* The moose is a faint watermark centred behind the card: the frosted
+   glass blurs it, and its antlers show softly around the edges. A radial
+   mask fades the render's studio backdrop into the page. */
 .notfound-scene {
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  opacity: 0.5; // a dim watermark, not a feature image
+  top: 50%;
+  left: 50%;
+  width: min(68rem, 95vw);
+  height: auto;
+  transform: translate(-50%, -54%);
+  opacity: 0.22;
   z-index: 0;
   pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
 }
 
 .notfound::before {
@@ -34,17 +37,16 @@
   );
 }
 
-/* The card sits low so the moose stays in view above it. */
 .page-notfound-wrapper {
   position: relative;
   z-index: 2; // above the van photo where they meet on tablets
-  padding: 2rem 0 max(8vh, 2rem);
+  padding: 2rem 0;
   min-height: 100vh;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   text-align: center;
 }
 
@@ -92,19 +94,8 @@
   pointer-events: none;
 }
 @media screen and (max-width: 600px) {
-  /* Show the whole moose on phones instead of cropping its antlers,
-     and fade its top and bottom edges into the page. */
   .notfound-scene {
-    inset: 4vh auto auto 50%;
-    width: 230vw;
-    height: auto;
-    transform: translateX(-50%);
-    -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 60%, transparent);
-    mask-image: linear-gradient(transparent, #000 15%, #000 60%, transparent);
-  }
-
-  .page-notfound-wrapper {
-    padding-bottom: 9rem;
+    width: 160vw;
   }
 
   .notfound-content {
