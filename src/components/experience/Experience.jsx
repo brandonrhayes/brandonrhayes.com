@@ -8,7 +8,7 @@ const Experience = () => {
     <div className="experience__container">
       <section id="experience">
         <h2>Experience</h2>
-        <p className="section__lede">Where I've worked and what I shipped.</p>
+        <p className="section__lede">A journey of endless curiosity</p>
         <div className="experience-options">
           <LinkedInBadge />
           <ResumeBadge />
