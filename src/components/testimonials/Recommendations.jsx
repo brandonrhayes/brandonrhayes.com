@@ -132,7 +132,7 @@ const Recommendations = () => {
     <div className="recommendations">
       <section id="testimonials">
         <h2>Testimonials</h2>
-        <p className="section__lede">What people I have worked with wrote down.</p>
+        <p className="section__lede">What people I've worked with say about me.</p>
 
         {/* Carousel Wrapper */}
         <div

@@ -10,15 +10,15 @@ The diagnosis? A parasitic disease from the same waters I worshipped as a kid.
 Nine weeks of suffering. Nine weeks that changed me more than any summit.
 I walked out humbled, grounded, and with deep respect for the fragility we all share.
 
-I came out of that knowing my health comes first, and that I need other people.
+Now I know my health comes first, and that I need other people.
 
 Professionally, I've carried those lessons into product leadership. For several years I've worked on new products with little to go on. I've grown AI and marketplace products into businesses worth millions.
 
 Most AI features are a model looking for a job. I start with the problem and ask if a model is even the right tool. The useful work is usually the data and the judgment, not the model.
 
-I work on marketplace products, on products that bring in the next customer themselves, and on problems that keep shifting.
+I work on marketplace products, on product-led growth, and on problems that keep shifting.
 
-My favorite part? Watching people get better at the work. A clear product, a clear process, and a team that knows what to do next.
+My favourite part? Watching people get better at the work. A clear product, a clear process, and a team that knows what to do next.
 
 I care more about being clear than sounding impressive. Stoicism keeps me grounded.
 

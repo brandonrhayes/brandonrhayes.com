@@ -127,7 +127,7 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <h5>You leave with a call on what to build, what to stop, and who owns it.</h5>
+            <h5>You leave with a decision on what to build, what to stop, and who owns it.</h5>
           </div>
 
           <div className="action">

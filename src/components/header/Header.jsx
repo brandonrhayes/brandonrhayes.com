@@ -12,7 +12,7 @@ const Header = () => {
           <h1>Brandon Hayes</h1>
           <h5 className="text-light">I take a product from an idea to customers who pay.</h5>
           <h6 className="text-light">
-            I live in Canada, and I still get in and build.
+            I'm a Canadian who builds with intent.
           </h6>
           <CTA />
 

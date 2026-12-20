@@ -142,7 +142,7 @@ const About = () => {
     <>
       <section id="about">
         <h2>About Brandon</h2>
-        <p className="section__lede">I lead new products in AI and marketplaces, including work that grew from $2M to nine figures.</p>
+        <p className="section__lede">I lead new products in AI and marketplaces, with results from $2M to nine figures.</p>
 
         <div className="container about__cards">
           <article className="about__card">
