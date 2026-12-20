@@ -73,7 +73,9 @@
     }
 
     &__role {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       color: var(--color-primary);
     }
 
@@ -109,8 +111,8 @@
     &__text {
       max-height: 26rem;
       overflow-y: auto;
-      font-size: 1.1rem;
-      line-height: 1.5;
+      font-size: 1.05rem;
+      line-height: 1.6;
       color: var(--color-white);
       word-wrap: break-word; // ensures long words wrap
       overflow-wrap: break-word; // fallback for older browsers
