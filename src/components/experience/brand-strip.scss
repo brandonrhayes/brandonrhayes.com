@@ -21,7 +21,7 @@
 .brand-strip__track {
   display: flex;
   width: max-content;
-  animation: brand-strip-scroll 40s linear infinite;
+  animation: brand-strip-scroll 70s linear infinite;
 
   .brand-strip:hover & {
     animation-play-state: paused;
@@ -38,7 +38,7 @@
     display: block;
     height: 1.75rem;
     width: auto;
-    max-width: 9rem;
+    max-width: 10rem;
     object-fit: contain;
     // One white tone for every brand.
     filter: brightness(0) invert(1);
