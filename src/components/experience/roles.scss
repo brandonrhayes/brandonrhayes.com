@@ -11,7 +11,7 @@
   display: grid;
   grid-template-columns: 11rem 1fr auto;
   gap: 1rem;
-  align-items: baseline;
+  align-items: center;
   padding: 0.9rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
@@ -26,6 +26,18 @@
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--color-white);
+
+  img {
+    display: block;
+    height: 1.5rem;
+    width: auto;
+    max-width: 10rem;
+    object-fit: contain;
+    object-position: left center;
+    // Same white tone as the brand strip.
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+  }
 }
 
 .roles__title {
@@ -46,13 +58,17 @@
   white-space: nowrap;
 }
 
-.roles__earlier {
-  max-width: 700px;
-  text-align: left;
-  margin: 0.75rem auto 2rem;
-  padding: 0 1.5rem;
+.roles__toggle {
+  @include glass(999px, $positioned: false);
+  @include glass-hover;
+  position: relative;
+  display: block;
+  margin: 1rem auto 2.5rem;
+  padding: 0.5rem 1.1rem;
+  color: var(--color-primary);
+  font-family: inherit;
   font-size: 0.85rem;
-  color: var(--color-light);
+  cursor: pointer;
 }
 
 @media screen and (max-width: 600px) {
@@ -62,7 +78,7 @@
 
   .roles__row {
     grid-template-columns: 1fr auto;
-    row-gap: 0.15rem;
+    row-gap: 0.35rem;
   }
 
   .roles__title {
