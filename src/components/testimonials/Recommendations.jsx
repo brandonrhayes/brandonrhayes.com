@@ -71,6 +71,7 @@ const RecommendationsText = ({ text, name }) => {
         className="recommendations__card__text"
         onScroll={handleScroll}
         // Long letters scroll; tabIndex lets keyboard users scroll them too.
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region must be focusable
         tabIndex={0}
         role="region"
         aria-label={`Recommendation from ${name}`}
@@ -161,7 +162,6 @@ const Recommendations = () => {
     );
     return () => clearTimeout(timer);
     // goToSlide only reads refs and the index passed in.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, paused, hovering, inView, total]);
 
   useEffect(() => {

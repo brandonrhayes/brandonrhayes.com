@@ -1,4 +1,3 @@
-import React from "react";
 import GlassTooltip from "../tooltip/GlassTooltip";
 import "./footer.css";
 import { FaInstagram } from "react-icons/fa";
