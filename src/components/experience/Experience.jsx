@@ -28,7 +28,7 @@ const ROLES = [
     brands: "Quaker, Cap’n Crunch",
     featured: true,
   },
-  { company: "Electrical Contacts Limited", title: "Junior Engineer", years: "2018" },
+  { company: "ECL", title: "Junior Engineer", years: "2018" },
   {
     company: "Mondelēz International",
     logo: MONDELEZ,
