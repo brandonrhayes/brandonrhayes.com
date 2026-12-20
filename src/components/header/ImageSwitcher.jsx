@@ -1,23 +1,27 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./header.scss";
-import ME1 from "../../assets/images/Brandon_Mountain_Transparent.png";
-import ME2 from "../../assets/images/Brandon On Site Clear BG.png";
+// Each photo is pre-cropped to the window's 6:7 shape so the shoulders
+// reach both edges and the cut-out runs off the bottom of the frame.
+import SUIT from "../../assets/images/hero-suit.png";
+import JACKET from "../../assets/images/hero-jacket.png";
+import MOUNTAIN from "../../assets/images/hero-mountain.png";
 
 function ImageSwitcher() {
   const [isHovered, setIsHovered] = useState(false);
-  const [currentImage, setCurrentImage] = useState(1); // Start with ME2 (index 1)
+  const [currentImage, setCurrentImage] = useState(0);
   const intervalRef = useRef(null);
 
   const images = [
-    { src: ME1, alt: "Me on top of EEOR", zoomed: true },
-    { src: ME2, alt: "Brandon on site" },
+    { src: SUIT, alt: "Brandon Hayes in a suit" },
+    { src: JACKET, alt: "Brandon in a ski jacket, arms crossed" },
+    { src: MOUNTAIN, alt: "Brandon on top of a mountain" },
   ];
 
   // Auto-rotation every 4 seconds
   useEffect(() => {
     if (!isHovered) {
       intervalRef.current = setInterval(() => {
-        setCurrentImage((prev) => (prev === 0 ? 1 : 0));
+        setCurrentImage((prev) => (prev + 1) % images.length);
       }, 4000); // 4 seconds
     }
 
@@ -34,7 +38,7 @@ function ImageSwitcher() {
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
-    setCurrentImage((prev) => (prev === 0 ? 1 : 0));
+    setCurrentImage((prev) => (prev + 1) % images.length);
   };
 
   const handleMouseLeave = () => {
@@ -61,9 +65,7 @@ function ImageSwitcher() {
           key={index}
           src={image.src}
           alt={image.alt}
-          className={`header-image ${
-            image.zoomed ? "header-image--zoomed" : ""
-          } ${index === currentImage ? "active" : ""} ${
+          className={`header-image ${index === currentImage ? "active" : ""} ${
             isHovered ? "hovered" : ""
           }`}
         />
