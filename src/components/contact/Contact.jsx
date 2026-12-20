@@ -26,16 +26,16 @@ const Contact = () => {
         </a>
 
         <a
-          href="mailto:hello@brandonrhayes.com"
+          href="https://www.linkedin.com/in/brandonrhayes/"
           target="_blank"
           rel="noreferrer"
           className="contact__option-link"
         >
           <article className="contact__option">
-            <FaPaperPlane className="contact__option-icon" />
-            <h3>Business Inquiries</h3>
-            <p className="contact__option-detail">hello@brandonrhayes.com</p>
-            <span className="contact__option-cta">Email Me</span>
+            <FaLinkedinIn className="contact__option-icon" />
+            <h3>LinkedIn</h3>
+            <p className="contact__option-detail">brandonrhayes</p>
+            <span className="contact__option-cta">Connect with Me</span>
           </article>
         </a>
 
@@ -54,16 +54,16 @@ const Contact = () => {
         </a>
 
         <a
-          href="https://www.linkedin.com/in/brandonrhayes/"
+          href="mailto:hello@brandonrhayes.com"
           target="_blank"
           rel="noreferrer"
           className="contact__option-link"
         >
           <article className="contact__option">
-            <FaLinkedinIn className="contact__option-icon" />
-            <h3>LinkedIn</h3>
-            <p className="contact__option-detail">brandonrhayes</p>
-            <span className="contact__option-cta">Connect with Me</span>
+            <FaPaperPlane className="contact__option-icon" />
+            <h3>Email</h3>
+            <p className="contact__option-detail">hello@brandonrhayes.com</p>
+            <span className="contact__option-cta">Email Me</span>
           </article>
         </a>
       </div>

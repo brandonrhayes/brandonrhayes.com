@@ -13,16 +13,6 @@ const HeaderSocials = () => {
 
   return (
     <div className="header__socials">
-      <GlassTooltip title="Reach out">
-        <a
-          href="mailto:hello@brandonrhayes.com"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <FaPaperPlane size={35} />
-        </a>
-      </GlassTooltip>
-
       <GlassTooltip title="Connect on LinkedIn">
         <a
           href="https://linkedin.com/in/brandonrhayes"
@@ -40,6 +30,16 @@ const HeaderSocials = () => {
           rel="noreferrer"
         >
           <FaInstagram size={35} />
+        </a>
+      </GlassTooltip>
+
+      <GlassTooltip title="Reach out">
+        <a
+          href="mailto:hello@brandonrhayes.com"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <FaPaperPlane size={35} />
         </a>
       </GlassTooltip>
 
