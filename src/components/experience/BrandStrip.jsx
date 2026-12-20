@@ -11,6 +11,8 @@ import QUAKER from "../../assets/logos/quaker.png";
 import OREO from "../../assets/logos/oreo.png";
 import CHIPS_AHOY from "../../assets/logos/chips-ahoy.png";
 import BRUCE_POWER from "../../assets/logos/bruce-power.png";
+import CAPN_CRUNCH from "../../assets/logos/capn-crunch.png";
+import BELVITA from "../../assets/logos/belvita.png";
 
 // Brands from the roles above. Logos render in one white tone so no single
 // brand colour dominates. Add a logo here and it joins the strip; `scale`
@@ -22,9 +24,11 @@ const BRANDS = [
   { name: "Wayfair", src: WAYFAIR },
   { name: "PepsiCo", src: PEPSICO },
   { name: "Quaker", src: QUAKER, scale: 1.7 },
+  { name: "Cap’n Crunch", src: CAPN_CRUNCH, scale: 1.3 },
   { name: "Mondelēz International", src: MONDELEZ },
   { name: "Oreo", src: OREO, scale: 1.3 },
   { name: "Chips Ahoy!", src: CHIPS_AHOY, scale: 1.7 },
+  { name: "belVita", src: BELVITA, scale: 1.1 },
   { name: "General Mills", src: GENERAL_MILLS, scale: 1.4 },
   { name: "Instacart", src: INSTACART, scale: 0.8 },
   { name: "Bruce Power", src: BRUCE_POWER, scale: 1.3 },

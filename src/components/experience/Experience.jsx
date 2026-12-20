@@ -10,16 +10,21 @@ import PEPSICO from "../../assets/logos/pepsico.svg";
 import MONDELEZ from "../../assets/logos/mondelez.svg";
 import CUT_DRY from "../../assets/logos/cut-dry.png";
 import BRUCE_POWER from "../../assets/logos/bruce-power.png";
+import PARKKING from "../../assets/logos/parkking.png";
+import GHD from "../../assets/logos/ghd.png";
+import ECL from "../../assets/logos/ecl.png";
+import PH_MILLING from "../../assets/logos/ph-milling.png";
 
 // Every role, newest first. `featured` roles show by default; the rest
 // appear under "Show all roles". Company, title and years only: LinkedIn and
-// the résumé carry the detail. `scale` evens out logos with padding.
+// the résumé carry the detail. `scale` evens out logos with padding; `mark`
+// logos are small symbols, so the name shows beside them.
 const ROLES = [
   { company: "OpenTable", logo: OPENTABLE, scale: 1.3, title: "Senior Product Manager", years: "2026 – now", featured: true },
   { company: "Cut+Dry", logo: CUT_DRY, title: "Lead Product Manager", years: "2021 – 2025", featured: true },
-  { company: "ParkKing", title: "Founder & CEO", years: "2020 – 2021", featured: true },
+  { company: "ParkKing", logo: PARKKING, mark: true, title: "Founder & CEO", years: "2020 – 2021", featured: true },
   { company: "Wayfair", logo: WAYFAIR, title: "Data Analyst", years: "2020", featured: true },
-  { company: "GHD", title: "Process Engineer", years: "2019" },
+  { company: "GHD", logo: GHD, mark: true, title: "Process Engineer", years: "2019" },
   {
     company: "PepsiCo",
     logo: PEPSICO,
@@ -28,7 +33,7 @@ const ROLES = [
     brands: "Quaker, Cap’n Crunch",
     featured: true,
   },
-  { company: "ECL", title: "Junior Engineer", years: "2018" },
+  { company: "ECL", logo: ECL, mark: true, title: "Junior Engineer", years: "2018" },
   {
     company: "Mondelēz International",
     logo: MONDELEZ,
@@ -38,7 +43,7 @@ const ROLES = [
     featured: true,
   },
   { company: "Bruce Power", logo: BRUCE_POWER, scale: 1.2, title: "Junior Project Manager", years: "2015" },
-  { company: "P&H Milling Group", title: "General Mill Hand", years: "2013 – 2018" },
+  { company: "P&H Milling Group", logo: PH_MILLING, mark: true, title: "General Mill Hand", years: "2013 – 2018" },
 ];
 
 const Experience = () => {
@@ -54,7 +59,12 @@ const Experience = () => {
             <li className="roles__row" key={role.company}>
               {/* The logo stands in for the company name; roles without one show the name. */}
               <span className="roles__company">
-                {role.logo ? (
+                {role.logo && role.mark ? (
+                  <>
+                    <img className="roles__mark" src={role.logo} alt="" loading="lazy" decoding="async" />
+                    {role.company}
+                  </>
+                ) : role.logo ? (
                   <img
                     src={role.logo}
                     alt={role.company}
