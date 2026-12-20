@@ -11,15 +11,9 @@ import SCENE_TORUS from "./assets/images/scene-moose-torus.jpg";
 import SCENE_TORUS_SM from "./assets/images/scene-moose-torus-1200.jpg";
 import Experience from "./components/experience/Experience";
 import Services from "./components/services/Services";
-//import Portfolio from './components/portfolio/Portfolio'
 import Testimonials from "./components/testimonials/Recommendations";
 import Contact from "./components/contact/Contact";
 import Footer from "./components/footer/Footer";
-
-/*Removed experience for now
-
-  <Portfolio />
-*/
 
 const Home = () => {
   return (
