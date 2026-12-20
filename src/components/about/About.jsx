@@ -89,6 +89,15 @@ const About = () => {
   const [hovering, setHovering] = useState(false);
   // Photos load as they come up rather than all 14 at once.
   const [loaded, setLoaded] = useState(() => new Set([0, 1]));
+  const neighbourCount = images.length;
+  const wantedIndexes = [
+    currentIndex,
+    (currentIndex + 1) % neighbourCount,
+    (currentIndex - 1 + neighbourCount) % neighbourCount,
+  ];
+  if (!wantedIndexes.every((index) => loaded.has(index))) {
+    setLoaded(new Set([...loaded, ...wantedIndexes]));
+  }
   const bioToggleRef = useRef(null);
 
   const handleHideBio = () => {
@@ -128,19 +137,6 @@ const About = () => {
     }, AUTOPLAY_MS);
     return () => clearTimeout(timer);
   }, [currentIndex, paused, userPaused, hovering, images.length]);
-
-  // Keep the current photo and both neighbours loaded.
-  useEffect(() => {
-    const n = images.length;
-    const wanted = [
-      currentIndex,
-      (currentIndex + 1) % n,
-      (currentIndex - 1 + n) % n,
-    ];
-    setLoaded((prev) =>
-      wanted.every((i) => prev.has(i)) ? prev : new Set([...prev, ...wanted]),
-    );
-  }, [currentIndex, images.length]);
 
   const goToPrevious = () => {
     pauseAutoplay();
@@ -195,7 +191,7 @@ const About = () => {
             <FaHandsHelping className="icon" />
             <h3 className="about__card-title">Organizational Leadership</h3>
             <small>
-              {LifeLeadYears}+ years leading people, starting on warehouse floors in 2013 to pay for my education. I've led teams of 20+ that shipped products which scaled 500x. My platform strategy, presented to hundreds of executives, funded the roadmap. Every product decision I make accounts for the people doing the work.
+              {LifeLeadYears}+ years leading people, starting on warehouse floors in 2013 to pay for my education. I&apos;ve led teams of 20+ that shipped products which scaled 500x. My platform strategy, presented to hundreds of executives, funded the roadmap. Every product decision I make accounts for the people doing the work.
             </small>
           </article>
           <article className="about__card">
@@ -220,13 +216,13 @@ const About = () => {
             <p>
               Most people can point at the pain. Spotting the actual problem
               underneath it, the one worth solving, is a different skill, and
-              it's the one I get hired for.
+              it&apos;s the one I get hired for.
             </p>
             <p>
-              Directing people who build is a different skill from building. I still build, with a team or, lately, with AI tools, because I don't trust a solution I haven't had my hands in. This year that meant shipping thousands of lines of production code.
+              Directing people who build is a different skill from building. I still build, with a team or, lately, with AI tools, because I don&apos;t trust a solution I haven&apos;t had my hands in. This year that meant shipping thousands of lines of production code.
             </p>
             <p>
-              A solution that delights customers but breaks finance, legal or a legacy system is a delayed failure. I've spent as much time in compliance and systems conversations as in user interviews.
+              A solution that delights customers but breaks finance, legal or a legacy system is a delayed failure. I&apos;ve spent as much time in compliance and systems conversations as in user interviews.
             </p>
             <p>
               Every launch has a second and third effect. Before I ship, I ask who gets more support tickets, which metric starts getting gamed, and what the team will have to maintain a year from now. The feature is the first effect. The rest decide whether it works. Letting teams choose when a daily digest arrived cut opt-outs by almost two-thirds.

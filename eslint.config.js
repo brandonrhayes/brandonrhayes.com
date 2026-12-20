@@ -21,5 +21,9 @@ export default [
     settings: {
       react: { version: 'detect' },
     },
+    rules: {
+      // React 19 ignores propTypes at runtime.
+      'react/prop-types': 'off',
+    },
   },
 ];
