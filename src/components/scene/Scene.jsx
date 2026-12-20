@@ -43,7 +43,6 @@ const Scene = ({ first, second }) => {
           srcSet={`${second.srcSmall} 1200w, ${second.src} 2400w`}
           sizes="(min-width: 1800px) 1800px, 100vw"
           alt={second.alt}
-          loading="lazy"
           decoding="async"
         />
         <img
@@ -52,7 +51,6 @@ const Scene = ({ first, second }) => {
           srcSet={`${first.srcSmall} 1200w, ${first.src} 2400w`}
           sizes="(min-width: 1800px) 1800px, 100vw"
           alt={first.alt}
-          loading="lazy"
           decoding="async"
         />
       </div>

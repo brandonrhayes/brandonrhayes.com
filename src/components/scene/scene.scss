@@ -48,6 +48,9 @@ $feather: linear-gradient(
   display: block;
   width: 100%;
   height: auto;
+  // Reserve the 16:9 frame before the file arrives. Without this the band
+  // is 0px tall, and a lazy image inside a 0px box never loads.
+  aspect-ratio: 16 / 9;
 }
 
 .scene__image--over {
