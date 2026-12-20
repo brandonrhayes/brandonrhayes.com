@@ -358,7 +358,7 @@ export const testimonials = [
   },
   {
     name: "Orie Good",
-    role: "Bruce A Rapid Response Engineering @ Bruce Power",
+    role: "Rapid Response EIT @ Bruce Power",
     date: "May 20th, 2015",
     relationship: "Brandon reported directly to Orie",
     text: `Brandon worked with the Bruce A Rapid Response Engineering Team (RRET) ... to identify his preferred education
