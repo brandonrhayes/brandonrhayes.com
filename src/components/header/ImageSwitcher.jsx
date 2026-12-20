@@ -1,62 +1,44 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import "./header.scss";
 // Each photo is pre-cropped to the window's 6:7 shape so the shoulders
 // reach both edges and the cut-out runs off the bottom of the frame.
-import SERIOUS from "../../assets/images/hero-serious.png";
-import SETBACK from "../../assets/images/hero-setback.png";
+import SERIOUS from "../../assets/images/hero-serious.webp";
+import SETBACK from "../../assets/images/hero-setback.webp";
+
+const images = [
+  { src: SERIOUS, alt: "Brandon Hayes" },
+  { src: SETBACK, alt: "Brandon in a ski jacket, arms crossed" },
+];
 
 function ImageSwitcher() {
   const [isHovered, setIsHovered] = useState(false);
   const [currentImage, setCurrentImage] = useState(0);
-  const intervalRef = useRef(null);
+  // No controls on the hero: it rotates on its own, holds while hovered,
+  // and stays still for reduced-motion users.
+  const [reducedMotion] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
-  const images = [
-    { src: SERIOUS, alt: "Brandon Hayes" },
-    { src: SETBACK, alt: "Brandon in a ski jacket, arms crossed" },
-  ];
-
-  // Auto-rotation every 4 seconds
+  // Rotate every 4 seconds unless hovered.
   useEffect(() => {
-    if (!isHovered) {
-      intervalRef.current = setInterval(() => {
-        setCurrentImage((prev) => (prev + 1) % images.length);
-      }, 4000); // 4 seconds
-    }
-
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    };
-  }, [isHovered]);
+    if (reducedMotion || isHovered) return;
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % images.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [reducedMotion, isHovered]);
 
   const handleMouseEnter = () => {
     setIsHovered(true);
-    // Pause auto-rotation and switch to the other image on hover
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-    }
+    // Hovering shows the other photo.
     setCurrentImage((prev) => (prev + 1) % images.length);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    // Resume auto-rotation when mouse leaves
-  };
-
-  const handleDotClick = (index) => {
-    setCurrentImage(index);
-    // Reset the interval when manually switching
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-    }
   };
 
   return (
     <div
       className="image-container"
       onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onMouseLeave={() => setIsHovered(false)}
     >
       {images.map((image, index) => (
         <img
@@ -68,20 +50,6 @@ function ImageSwitcher() {
           }`}
         />
       ))}
-
-      {/* Indicator dots */}
-      <div className="header-image-indicators">
-        {images.map((_, index) => (
-          <button
-            key={index}
-            className={`header-image-indicator ${
-              index === currentImage ? "active" : ""
-            }`}
-            onClick={() => handleDotClick(index)}
-            aria-label={`Show image ${index + 1}`}
-          />
-        ))}
-      </div>
     </div>
   );
 }

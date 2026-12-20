@@ -1,29 +1,19 @@
 import { useState } from "react";
-import "./nav.css";
+import GlassTooltip from "../tooltip/GlassTooltip";
+import "./nav.scss";
 import { FaHome } from "react-icons/fa";
 import { FaUserAstronaut, FaHandHoldingHeart } from "react-icons/fa";
 import { FaUserGraduate } from "react-icons/fa";
 import { FaUserTie } from "react-icons/fa";
 import { FaCommentDots } from "react-icons/fa";
-import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
-import { styled } from "@mui/material/styles";
 
 const Nav = () => {
   const [activeNav, setActiveNav] = useState("#");
 
-  const LightTooltip = styled(({ className, ...props }) => (
-    <Tooltip {...props} classes={{ popper: className }} />
-  ))(({ theme }) => ({
-    [`& .${tooltipClasses.tooltip}`]: {
-      backgroundColor: "rgba(255, 255, 255, 0.6)",
-      color: "#1F1F38",
-      boxShadow: theme.shadows[1],
-    },
-  }));
 
   return (
     <nav>
-      <LightTooltip title="Home">
+      <GlassTooltip title="Home">
         <a
           href="/#"
           onClick={() => setActiveNav("#")}
@@ -32,8 +22,8 @@ const Nav = () => {
           <FaHome size={25} />
           <span className="nav__label">Home</span>
         </a>
-      </LightTooltip>
-      <LightTooltip title="About">
+      </GlassTooltip>
+      <GlassTooltip title="About">
         <a
           href="#about"
           onClick={() => setActiveNav("#about")}
@@ -42,8 +32,8 @@ const Nav = () => {
           <FaUserAstronaut size={25} />
           <span className="nav__label">About</span>
         </a>
-      </LightTooltip>
-      <LightTooltip title="Experience">
+      </GlassTooltip>
+      <GlassTooltip title="Experience">
         <a
           href="#experience"
           onClick={() => setActiveNav("#experience")}
@@ -52,8 +42,8 @@ const Nav = () => {
           <FaUserGraduate size={25} />
           <span className="nav__label">Experience</span>
         </a>
-      </LightTooltip>
-      <LightTooltip title="Testimonials">
+      </GlassTooltip>
+      <GlassTooltip title="Testimonials">
         <a
           href="#testimonials"
           onClick={() => setActiveNav("#testimonials")}
@@ -62,8 +52,8 @@ const Nav = () => {
           <FaHandHoldingHeart size={25} />
           <span className="nav__label">Testimonials</span>
         </a>
-      </LightTooltip>
-      <LightTooltip title="Services">
+      </GlassTooltip>
+      <GlassTooltip title="Services">
         <a
           href="#services"
           onClick={() => setActiveNav("#services")}
@@ -72,8 +62,8 @@ const Nav = () => {
           <FaUserTie size={25} />
           <span className="nav__label">Services</span>
         </a>
-      </LightTooltip>
-      <LightTooltip title="Contact">
+      </GlassTooltip>
+      <GlassTooltip title="Contact">
         <a
           href="#contact"
           onClick={() => setActiveNav("#contact")}
@@ -82,7 +72,7 @@ const Nav = () => {
           <FaCommentDots size={25} />
           <span className="nav__label">Contact</span>
         </a>
-      </LightTooltip>
+      </GlassTooltip>
     </nav>
   );
 };

@@ -41,7 +41,7 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <h5>You leave with a roadmap tied to a problem customers already have.</h5>
+            <p className="preaction__text">You leave with a roadmap tied to a problem customers already have.</p>
           </div>
 
           <div className="action">
@@ -84,7 +84,7 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <h5>You leave with a first version in market and a plan for the next one.</h5>
+            <p className="preaction__text">You leave with a first version in market and a plan for the next one.</p>
           </div>
 
           <div className="action">
@@ -127,7 +127,7 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <h5>You leave with a decision on what to build, what to stop, and who owns it.</h5>
+            <p className="preaction__text">You leave with a decision on what to build, what to stop, and who owns it.</p>
           </div>
 
           <div className="action">

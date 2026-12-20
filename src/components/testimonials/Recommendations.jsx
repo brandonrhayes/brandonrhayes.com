@@ -8,7 +8,90 @@ import {
   FaCloudDownloadAlt,
   FaUserNinja,
   FaChevronDown,
+  FaPause,
+  FaPlay,
 } from "react-icons/fa";
+
+// Letters are long, so each one stays up for 9 seconds.
+const AUTOPLAY_MS = 9000;
+
+// The scrollable letter text with a fade that follows the scroll.
+// Defined outside Recommendations so a slide change does not remount it
+// and reset the reader's scroll position.
+const RecommendationsText = ({ text, name }) => {
+  const textRef = useRef(null);
+  const [fadeStyle, setFadeStyle] = useState({
+    maskImage: "none",
+    WebkitMaskImage: "none",
+  });
+  const [hasMore, setHasMore] = useState(false);
+
+  const handleScroll = () => {
+    const el = textRef.current;
+    if (!el) return;
+
+    const scrollable = el.scrollHeight > el.clientHeight;
+    if (!scrollable) {
+      // No scroll → no fade
+      setFadeStyle({ maskImage: "none", WebkitMaskImage: "none" });
+      setHasMore(false);
+      return;
+    }
+
+    const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+    if (atBottom) {
+      // Remove fade completely when at bottom
+      setFadeStyle({ maskImage: "none", WebkitMaskImage: "none" });
+      setHasMore(false);
+      return;
+    }
+
+    // Dynamically adjust fade based on scroll position
+    const scrollFraction = el.scrollTop / (el.scrollHeight - el.clientHeight);
+    const startPercent = 90 - scrollFraction * 50; // adjust fade start dynamically
+    const mask = `linear-gradient(to bottom, black ${startPercent}%, transparent 100%)`;
+
+    setFadeStyle({
+      WebkitMaskImage: mask,
+      maskImage: mask,
+      WebkitMaskRepeat: "no-repeat",
+      maskRepeat: "no-repeat",
+      WebkitMaskSize: "100% 100%",
+      maskSize: "100% 100%",
+    });
+    setHasMore(true);
+  };
+
+  useEffect(() => handleScroll(), [text]);
+
+  return (
+    <div className="recommendations__card__text-wrapper">
+      <div
+        ref={textRef}
+        className="recommendations__card__text"
+        onScroll={handleScroll}
+        // Long letters scroll; tabIndex lets keyboard users scroll them too.
+        tabIndex={0}
+        role="region"
+        aria-label={`Recommendation from ${name}`}
+        style={fadeStyle}
+      >
+        {text
+          .trim()
+          .split("\n\n")
+          .map((p, idx) => (
+            <p key={idx}>{p}</p>
+          ))}
+      </div>
+      {hasMore && (
+        <FaChevronDown
+          className="recommendations__card__more-indicator"
+          aria-hidden="true"
+        />
+      )}
+    </div>
+  );
+};
 
 const Recommendations = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -16,6 +99,15 @@ const Recommendations = () => {
   const cardRef = useRef(null);
   const total = testimonials.length;
   const [cardWidth, setCardWidth] = useState(0);
+  const sectionRef = useRef(null);
+  // Autoplay, like the About photos: off for reduced motion, held while the
+  // pointer or focus is on the carousel or it is off screen, and stopped for
+  // good by the pause button.
+  const [paused, setPaused] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [hovering, setHovering] = useState(false);
+  const [inView, setInView] = useState(false);
 
   // Measure card width dynamically including margin/gap
   useEffect(() => {
@@ -31,83 +123,46 @@ const Recommendations = () => {
     return () => window.removeEventListener("resize", updateWidth);
   }, []); // empty deps, refs are stable
 
-  const prevSlide = () =>
-    setCurrentIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
-  const nextSlide = () =>
-    setCurrentIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
-  const goToSlide = (index) => setCurrentIndex(index);
-
-  // Component for the scrollable text with dynamic fade
-  const RecommendationsText = ({ text }) => {
-    const textRef = useRef(null);
-    const [fadeStyle, setFadeStyle] = useState({
-      maskImage: "none",
-      WebkitMaskImage: "none",
+  const goToSlide = (index) => {
+    setCurrentIndex(index);
+    // On touch layouts the cards scroll natively: scroll that row to the
+    // card, sideways only, so the page itself never moves.
+    const track = trackRef.current;
+    const card = track?.children[index];
+    if (!card || window.innerWidth > 1024) return;
+    const scroller =
+      track.scrollWidth > track.clientWidth ? track : track.parentElement;
+    scroller.scrollTo({
+      left: card.offsetLeft - (scroller.clientWidth - card.offsetWidth) / 2,
+      behavior: "smooth",
     });
-    const [hasMore, setHasMore] = useState(false);
-
-    const handleScroll = () => {
-      const el = textRef.current;
-      if (!el) return;
-
-      const scrollable = el.scrollHeight > el.clientHeight;
-      if (!scrollable) {
-        // No scroll → no fade
-        setFadeStyle({ maskImage: "none", WebkitMaskImage: "none" });
-        setHasMore(false);
-        return;
-      }
-
-      const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
-      if (atBottom) {
-        // Remove fade completely when at bottom
-        setFadeStyle({ maskImage: "none", WebkitMaskImage: "none" });
-        setHasMore(false);
-        return;
-      }
-
-      // Dynamically adjust fade based on scroll position
-      const scrollFraction = el.scrollTop / (el.scrollHeight - el.clientHeight);
-      const startPercent = 90 - scrollFraction * 50; // adjust fade start dynamically
-      const mask = `linear-gradient(to bottom, black ${startPercent}%, transparent 100%)`;
-
-      setFadeStyle({
-        WebkitMaskImage: mask,
-        maskImage: mask,
-        WebkitMaskRepeat: "no-repeat",
-        maskRepeat: "no-repeat",
-        WebkitMaskSize: "100% 100%",
-        maskSize: "100% 100%",
-      });
-      setHasMore(true);
-    };
-
-    useEffect(() => handleScroll(), [text]);
-
-    return (
-      <div className="recommendations__card__text-wrapper">
-        <div
-          ref={textRef}
-          className="recommendations__card__text"
-          onScroll={handleScroll}
-          style={fadeStyle}
-        >
-          {text
-            .trim()
-            .split("\n\n")
-            .map((p, idx) => (
-              <p key={idx}>{p}</p>
-            ))}
-        </div>
-        {hasMore && (
-          <FaChevronDown
-            className="recommendations__card__more-indicator"
-            aria-hidden="true"
-          />
-        )}
-      </div>
-    );
   };
+  const prevSlide = () =>
+    goToSlide(currentIndex === 0 ? total - 1 : currentIndex - 1);
+  const nextSlide = () =>
+    goToSlide(currentIndex === total - 1 ? 0 : currentIndex + 1);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || hovering || !inView) return;
+    const timer = setTimeout(
+      () => goToSlide(currentIndex === total - 1 ? 0 : currentIndex + 1),
+      AUTOPLAY_MS,
+    );
+    return () => clearTimeout(timer);
+    // goToSlide only reads refs and the index passed in.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIndex, paused, hovering, inView, total]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -136,8 +191,15 @@ const Recommendations = () => {
 
         {/* Carousel Wrapper */}
         <div
+          ref={sectionRef}
           className="recommendations__carousel-wrapper"
           style={{ position: "relative" }}
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
+          onFocus={() => setHovering(true)}
+          onBlur={() => setHovering(false)}
+          // A touch means someone is reading or swiping: stop moving.
+          onTouchStart={() => setHovering(true)}
         >
           {/* Carousel Track */}
           <div className="recommendations__carousel">
@@ -159,7 +221,7 @@ const Recommendations = () => {
                   key={index}
                   ref={index === 0 ? cardRef : null}
                 >
-                  <RecommendationsText text={rec.text} />
+                  <RecommendationsText text={rec.text} name={rec.name} />
 
                   <div className="recommendations__card__who">
                     {rec.avatar ? (
@@ -174,15 +236,15 @@ const Recommendations = () => {
                       </div>
                     )}
                     <div className="recommendations__card__info">
-                      <h4 className="recommendations__card__name">
+                      <h3 className="recommendations__card__name">
                         {rec.name}
-                      </h4>
-                      <h5 className="recommendations__card__role">
+                      </h3>
+                      <p className="recommendations__card__role">
                         {rec.role}
-                      </h5>
-                      <h6 className="recommendations__card__relationship">
+                      </p>
+                      <p className="recommendations__card__relationship">
                         {rec.relationship}
-                      </h6>
+                      </p>
                       <p className="recommendations__card__date">{rec.date}</p>
                     </div>
 
@@ -213,14 +275,18 @@ const Recommendations = () => {
           {/* Nav Arrows */}
           <div className="recommendations__nav">
             <button
+              type="button"
               className="recommendations__nav-arrow left-arrow"
               onClick={prevSlide}
+              aria-label="Previous testimonial"
             >
               <FaAngleLeft />
             </button>
             <button
+              type="button"
               className="recommendations__nav-arrow right-arrow"
               onClick={nextSlide}
+              aria-label="Next testimonial"
             >
               <FaAngleRight />
             </button>
@@ -229,14 +295,25 @@ const Recommendations = () => {
 
         {/* Dots */}
         <div className="recommendations__dots">
-          {testimonials.map((_, index) => (
-            <span
+          <button
+            type="button"
+            className="recommendations__pause"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? "Play testimonials" : "Pause testimonials"}
+          >
+            {paused ? <FaPlay /> : <FaPause />}
+          </button>
+          {testimonials.map((rec, index) => (
+            <button
+              type="button"
               key={index}
               className={`recommendations__dots-dot ${
                 index === currentIndex ? "active" : ""
               }`}
               onClick={() => goToSlide(index)}
-            ></span>
+              aria-label={`Show testimonial from ${rec.name}`}
+              aria-current={index === currentIndex ? "true" : undefined}
+            />
           ))}
         </div>
       </section>

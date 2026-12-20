@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 header {
   height: 100vh;
   min-height: max-content;
@@ -10,7 +12,9 @@ header {
   height: 100%;
   position: relative;
 
-  h4 {
+  /* The lines around the name are paragraphs, not headings: they describe
+     the name rather than start sections. */
+  .header__role {
     max-width: 38rem;
     margin: 0 auto;
     font-size: 0.78rem;
@@ -27,14 +31,14 @@ header {
     letter-spacing: 0.05em;
   }
 
-  h5 {
+  .header__traits {
     margin-top: 0.9rem;
     font-size: 1.15rem;
     font-weight: 600;
     letter-spacing: 0.06em;
   }
 
-  h6 {
+  .header__mission {
     max-width: 34rem;
     margin: 0.4rem auto 0;
     font-size: 1.05rem;
@@ -64,11 +68,10 @@ header {
 }
 
 .header__socials a {
-  size: 5rem;
   color: var(--color-white);
 }
 
-.header__socials a :hover {
+.header__socials a:hover {
   color: var(--color-primary);
 }
 
@@ -81,8 +84,10 @@ header {
 
 /* ====================== ME ====================== */
 .me {
-  /* Frosted glass: a softer tint of --color-primary over a blurred sky,
-     with a thin light rim so the edge stays crisp. */
+  /* The site's glass, tinted with --color-primary and kept light (4px
+     blur) so the sky still reads through the window. The rim sits above
+     the photos. */
+  @include glass(15rem 15rem 0 0, $positioned: false);
   background: linear-gradient(
     rgba(77, 181, 255, 0.26),
     rgba(77, 181, 255, 0.04) 70%,
@@ -90,19 +95,20 @@ header {
   );
   -webkit-backdrop-filter: blur(4px) saturate(1.15);
   backdrop-filter: blur(4px) saturate(1.15);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 0 40px rgba(77, 181, 255, 0.18);
+
   width: 30rem;
   height: 35rem;
   position: absolute;
   margin-top: 6rem;
   left: calc(50% - 15rem);
-  border-radius: 15rem 15rem 0 0;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+
+  &::before {
+    z-index: 2;
+  }
 }
 
 .image-container {
@@ -140,52 +146,6 @@ header {
   transform: scale(1.04);
 }
 
-/* Indicator dots */
-.header-image-indicators {
-  position: absolute;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 0.5rem;
-  z-index: 10;
-  background: rgba(0, 0, 0, 0.3);
-  padding: 0.5rem 1rem;
-  border-radius: 2rem;
-  backdrop-filter: blur(5px);
-}
-
-.header-image-indicator {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.6);
-  background: transparent;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 0;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.5);
-    transform: scale(1.2);
-    border-color: rgba(255, 255, 255, 0.9);
-  }
-
-  &.active {
-    background: var(--color-white);
-    border-color: var(--color-white);
-    transform: scale(1.3);
-  }
-}
-
-/* ====================== ME ====================== */
-.scroll__down {
-  position: absolute;
-  right: -2.3rem;
-  bottom: 5rem;
-  color: var(--color-white);
-}
-
 /* ================ MEDIA QUERIES (MEDIUM DEVICES) ================ */
 @media screen and (max-width: 1200px) {
   header {
@@ -197,17 +157,17 @@ header {
 
 /* ================ MEDIA QUERIES (SMALL DEVICES) ================ */
 @media screen and (max-width: 800px) {
-  .header__container h4 {
+  .header__container .header__role {
     font-size: 0.68rem;
     letter-spacing: 0.1em;
   }
 
-  .header__container h5 {
+  .header__container .header__traits {
     font-size: 1rem;
     letter-spacing: 0.04em;
   }
 
-  .header__container h6 {
+  .header__container .header__mission {
     font-size: 0.98rem;
   }
 
@@ -219,19 +179,8 @@ header {
     border-radius: 10rem 10rem 0 0;
   }
 
-  .header-image-indicators {
-    bottom: 0.5rem;
-    padding: 0.4rem 0.8rem;
-    gap: 0.4rem;
-  }
 
-  .header-image-indicator {
-    width: 0.5rem;
-    height: 0.5rem;
-  }
-
-  .header__socials,
-  .scroll__down {
+  .header__socials {
     display: none;
   }
 }

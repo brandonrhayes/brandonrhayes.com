@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import './pagenotfound.scss';
-import SAFARI_ME from '../../assets/images/Safari Brandon.png';
+import SAFARI_ME from '../../assets/images/brandon-safari.webp';
 
 const PageNotFound = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -17,8 +17,7 @@ const PageNotFound = () => {
       <div className="notfound-content">
         <h1>404</h1>
         <h3>This page is missing in action</h3>
-        <h4>It's okay. Every explorer gets lost sometimes...</h4>
-        <br />
+        <p className="notfound-note">It's okay. Every explorer gets lost sometimes...</p>
         <a href="/" className="btn btn-primary">
           Guide Me Home
         </a>

@@ -1,5 +1,5 @@
 import React from "react";
-import Tooltip, { tooltipClasses } from "@mui/material/Tooltip";
+import GlassTooltip from "../tooltip/GlassTooltip";
 import "./footer.css";
 import { FaInstagram } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
@@ -9,22 +9,12 @@ import { FaGithub } from "react-icons/fa";
 import { FaPaypal } from "react-icons/fa";
 import MOOSE from "../../assets/images/brandon-moose.png";
 
-import { styled } from "@mui/material/styles";
 
 const getCurrentYear = () => {
   return new Date().getFullYear();
 };
 
 const Footer = () => {
-  const DarkestTooltip = styled(({ className, ...props }) => (
-    <Tooltip {...props} classes={{ popper: className }} />
-  ))(({ theme }) => ({
-    [`& .${tooltipClasses.tooltip}`]: {
-      backgroundColor: "#1F1F38",
-      color: "#FFF",
-      boxShadow: theme.shadows[1],
-    },
-  }));
 
   return (
     <footer id="footer">
@@ -52,7 +42,7 @@ const Footer = () => {
       </ul>
 
       <div className="footer__socials">
-        <DarkestTooltip title="Connect on LinkedIn">
+        <GlassTooltip title="Connect on LinkedIn">
           <a
             href="https://linkedin.com/in/brandonrhayes"
             target="_blank"
@@ -60,8 +50,8 @@ const Footer = () => {
           >
             <FaLinkedinIn size={15} />
           </a>
-        </DarkestTooltip>
-        <DarkestTooltip title="Connect on Instagram">
+        </GlassTooltip>
+        <GlassTooltip title="Connect on Instagram">
           <a
             href="https://www.instagram.com/brandonrhayes"
             target="_blank"
@@ -69,8 +59,8 @@ const Footer = () => {
           >
             <FaInstagram size={15} />
           </a>
-        </DarkestTooltip>
-        <DarkestTooltip title="Connect on Twitter">
+        </GlassTooltip>
+        <GlassTooltip title="Connect on Twitter">
           <a
             href="https://twitter.com/brandonrhayes"
             target="_blank"
@@ -78,8 +68,8 @@ const Footer = () => {
           >
             <FaTwitter size={15} />
           </a>
-        </DarkestTooltip>
-        <DarkestTooltip title="See what I'm reading">
+        </GlassTooltip>
+        <GlassTooltip title="See what I'm reading">
           <a
             href="https://www.goodreads.com/brandonrhayes"
             target="_blank"
@@ -87,8 +77,8 @@ const Footer = () => {
           >
             <FaGoodreadsG size={15} />
           </a>
-        </DarkestTooltip>
-        <DarkestTooltip title="See what I've been developing">
+        </GlassTooltip>
+        <GlassTooltip title="See what I've been developing">
           <a
             href="https://www.github.com/brandonrhayes"
             target="_blank"
@@ -96,8 +86,8 @@ const Footer = () => {
           >
             <FaGithub size={15} />
           </a>
-        </DarkestTooltip>
-        <DarkestTooltip title="Support my work">
+        </GlassTooltip>
+        <GlassTooltip title="Support my work">
           <a
             href="https://paypal.me/brandonrhayes"
             target="_blank"
@@ -105,7 +95,7 @@ const Footer = () => {
           >
             <FaPaypal size={15} />
           </a>
-        </DarkestTooltip>
+        </GlassTooltip>
       </div>
 
       <div className="footer__copyright">
