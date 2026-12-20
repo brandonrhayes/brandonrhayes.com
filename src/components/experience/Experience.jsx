@@ -2,6 +2,7 @@ import "./experience.css";
 import "./roles.scss";
 import LinkedInBadge from "./LinkedInBadge";
 import ResumeBadge from "./resumeBadge";
+import BrandStrip from "./BrandStrip";
 
 // Company, title and years only. Update when a role changes; LinkedIn and the
 // résumé carry the detail.
@@ -47,6 +48,7 @@ const Experience = () => {
         <p className="roles__earlier">
           Earlier: GHD, Bruce Power, Electrical Contacts Limited
         </p>
+        <BrandStrip />
         <div className="experience-options">
           <LinkedInBadge />
           <ResumeBadge />

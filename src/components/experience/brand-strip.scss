@@ -1,0 +1,88 @@
+.brand-strip {
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+}
+
+.brand-strip__label {
+  margin-bottom: 0.75rem;
+  padding: 0 1.5rem;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--color-light);
+}
+
+.brand-strip__viewport {
+  overflow: hidden;
+  // Fade the logos in and out at the edges.
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.brand-strip__track {
+  display: flex;
+  width: max-content;
+  animation: brand-strip-scroll 40s linear infinite;
+
+  .brand-strip:hover & {
+    animation-play-state: paused;
+  }
+}
+
+.brand-strip__row {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  padding-right: 3.5rem;
+
+  img {
+    display: block;
+    height: 1.75rem;
+    width: auto;
+    max-width: 9rem;
+    object-fit: contain;
+    // One white tone for every brand.
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes brand-strip-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+// No motion: show one still, wrapped row.
+@media (prefers-reduced-motion: reduce) {
+  .brand-strip__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .brand-strip__track {
+    width: auto;
+    animation: none;
+  }
+
+  .brand-strip__row {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.25rem;
+    padding: 0 1.5rem;
+
+    &[aria-hidden] {
+      display: none;
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .brand-strip__row {
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+
+    img {
+      height: 1.4rem;
+    }
+  }
+}
