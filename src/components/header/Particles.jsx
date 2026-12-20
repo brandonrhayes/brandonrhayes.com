@@ -4,7 +4,7 @@ import SKY from '../../assets/images/night-sky.jpg'
 
 const QUOTES = [
     { lines: ['All of your dreams can come true', 'If you have the courage to pursue them'] },
-    { lines: ['When people talk, listen completely.', 'Most people never listen.'], author: 'Ernest Hemingway' },
+    { lines: ['When people talk, listen completely.', 'Most people never listen.'] },
     {
         lines: [
             'One day you will tell your story',
@@ -12,7 +12,6 @@ const QUOTES = [
             'what you went through, and it will be',
             "someone else's survival guide.",
         ],
-        author: 'Author unknown',
     },
 ]
 
@@ -53,7 +52,6 @@ const RotatingQuote = () => {
                 {quote.lines.map((line) => (
                     <span className="message__line" key={line}>{line}</span>
                 ))}
-                {quote.author && <span className="message__author">{quote.author}</span>}
             </span>
         </h5>
     )
