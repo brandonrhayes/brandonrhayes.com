@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './particles.scss'
-import SKY from '../../assets/images/night-sky.jpg'
+import SKY from '../../assets/images/night-sky.webp'
 
 const QUOTES = [
     { lines: ['All of your dreams can come true', 'If you have the courage to pursue them'] },

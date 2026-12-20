@@ -45,6 +45,7 @@ function ImageSwitcher() {
           key={index}
           src={image.src}
           alt={image.alt}
+          fetchPriority={index === 0 ? "high" : "low"}
           className={`header-image ${index === currentImage ? "active" : ""} ${
             isHovered ? "hovered" : ""
           }`}
