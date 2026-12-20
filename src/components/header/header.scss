@@ -11,25 +11,41 @@ header {
   text-align: center;
   height: 100%;
   position: relative;
-}
 
-/* Lines around the name. Paragraphs, not headings: they describe the
-   name rather than start sections. Sizes match the old h4/h5/h6. */
-.header__role {
-  font-size: 1.2rem;
-  font-style: italic;
-  font-weight: 500;
-}
+  /* The lines around the name are paragraphs, not headings: they describe
+     the name rather than start sections. */
+  .header__role {
+    max-width: 38rem;
+    margin: 0 auto;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.45;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
 
-.header__traits {
-  font-size: 1rem;
-  font-weight: 500;
-}
+  h1 {
+    margin-top: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
 
-.header__mission {
-  font-size: 0.8rem;
-  font-style: italic;
-  font-weight: 500;
+  .header__traits {
+    margin-top: 0.9rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .header__mission {
+    max-width: 34rem;
+    margin: 0.4rem auto 0;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
 }
 
 /* ====================== CTA ====================== */
@@ -155,27 +171,22 @@ header {
     min-height: 725px;
   }
 
-  .header__container h1 {
-    font-size: 4rem;
-  }
 }
 
 /* ================ MEDIA QUERIES (SMALL DEVICES) ================ */
 @media screen and (max-width: 800px) {
-  .header__container h1 {
-    font-size: 2.5rem;
+  .header__container .header__role {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
   }
 
-  .header__role {
-    font-size: 0.9rem;
+  .header__container .header__traits {
+    font-size: 1rem;
+    letter-spacing: 0.04em;
   }
 
-  .header__traits {
-    font-size: 0.8rem;
-  }
-
-  .header__mission {
-    font-size: 0.75rem;
+  .header__container .header__mission {
+    font-size: 0.98rem;
   }
 
   .me {

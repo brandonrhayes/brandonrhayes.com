@@ -67,23 +67,24 @@
       }
     }
 
+    // Was an h4; keeps the reading face rather than the display face h3 gets.
     &__name {
-      font-size: 1.2rem;
-      font-style: italic;
+      font-family: var(--font-text);
+      font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 0.25rem;
     }
 
     &__role {
-      font-size: 0.8rem;
-      font-weight: 500;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       color: var(--color-primary);
     }
 
     &__relationship {
       font-size: 0.8rem;
-      font-style: italic;
-      font-weight: 500;
+      line-height: 1.5;
       color: var(--color-light);
     }
 
@@ -114,8 +115,8 @@
     &__text {
       max-height: 26rem;
       overflow-y: auto;
-      font-size: 1.1rem;
-      line-height: 1.5;
+      font-size: 1.05rem;
+      line-height: 1.6;
       color: var(--color-white);
       word-wrap: break-word; // ensures long words wrap
       overflow-wrap: break-word; // fallback for older browsers

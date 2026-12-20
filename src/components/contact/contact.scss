@@ -28,8 +28,11 @@
 }
 
 .contact__option h3 {
-  font-size: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
 }
 
 .contact__option-detail {

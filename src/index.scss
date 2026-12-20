@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap");
 
 * {
   margin: 0;
@@ -69,6 +69,9 @@
   --container-width-lg: 75%;
   --container-width-md: 86%;
   --container-width-sm: 90%;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-text: "Source Sans 3", "Segoe UI", sans-serif;
 }
 
 html {
@@ -98,9 +101,11 @@ html {
 }
 
 body {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-text);
+  font-weight: 400;
   color: var(--color-white);
-  line-height: 1.7;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 /* The light the glass refracts: soft blue and violet blooms behind every
@@ -129,37 +134,51 @@ body::before {
 
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: 500;
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 6rem;
+  font-weight: 700;
+  font-size: clamp(2.15rem, 5.6vw, 4.6rem);
+  line-height: 0.92;
+  letter-spacing: 0.03em;
 }
 
 h2 {
-  font-size: 3rem;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
 }
 
 h3 {
-  font-size: 1.75rem;
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+}
+
+h4,
+h5,
+h6 {
+  font-family: var(--font-text);
+  font-style: normal;
+  font-weight: 600;
+  text-wrap: balance;
 }
 
 h4 {
-  font-size: 1.2rem;
-  font-style: italic;
+  font-size: 1.05rem;
 }
 
 h5 {
   font-size: 1rem;
+  font-weight: 500;
 }
 
 h6 {
-  font-size: 0.8rem;
-  font-style: italic;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 section {
@@ -172,7 +191,7 @@ section {
 section > h2 {
   text-align: center;
   color: var(--color-primary);
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 
 /* One line under a section heading: the heading leads, this supports it. */
@@ -181,10 +200,13 @@ section > h2:has(+ .section__lede) {
 }
 
 .section__lede {
-  max-width: 60ch;
-  margin: 0 auto 3rem;
+  max-width: 42rem;
+  margin: 0.35rem auto 2.5rem;
   text-align: center;
-  font-size: 1rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
   color: var(--color-light);
   text-wrap: balance;
 }
@@ -205,6 +227,8 @@ a {
 .btn {
   width: max-content;
   display: inline-block;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--color-primary);
   padding: 0.75rem 1.4rem;
   border-radius: 999px;
@@ -358,45 +382,21 @@ img {
   section {
     margin-top: 6rem;
   }
-
-  h2 {
-    font-size: 2.5rem;
-  }
-
-  h3 {
-    font-size: 1.5rem;
-  }
 }
 
 /* ================ MEDIA QUERIES (SMALL DEVICES) ================ */
 @media screen and (max-width: 600px) {
-  h1 {
-    font-size: 2.5rem;
-  }
-
-  h2 {
-    font-size: 2rem;
-  }
-
-  h3 {
-    font-size: 1.3rem;
-  }
-
   h4 {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
   }
 
   h5 {
-    font-size: 0.8rem;
+    font-size: 0.95rem;
   }
 
   section > h2,
   .section__lede {
     padding: 0 1rem;
-  }
-
-  h6 {
-    font-size: 0.75rem;
   }
 
   .container {
