@@ -5,7 +5,7 @@ const Services = () => {
   return (
     <section id="services">
       <h2>Services</h2>
-      <p className="section__lede">I help a team pick the problem, ship a product, or decide what to stop.</p>
+      <p className="section__lede">Helping teams grow through clarity, strategy, and momentum from 0 to scale</p>
 
       <div className="container services__container">
         <article className="service">
@@ -41,7 +41,7 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <p className="preaction__text">You leave with a roadmap tied to a problem customers already have.</p>
+            <p className="preaction__text">You leave with a roadmap tied to a problem customers already have</p>
           </div>
 
           <div className="action">
@@ -84,7 +84,7 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <p className="preaction__text">You leave with a first version in market and a plan for the next one.</p>
+            <p className="preaction__text">You leave with a first version in market and a plan for the next one</p>
           </div>
 
           <div className="action">
@@ -127,7 +127,7 @@ const Services = () => {
           </ul>
 
           <div className="preaction">
-            <p className="preaction__text">You leave with a decision on what to build, what to stop, and who owns it.</p>
+            <p className="preaction__text">You leave with a decision on what to build, what to stop, and who owns it</p>
           </div>
 
           <div className="action">
