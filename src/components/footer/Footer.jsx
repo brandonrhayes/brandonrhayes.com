@@ -7,6 +7,7 @@ import { FaTwitter } from "react-icons/fa";
 import { FaGoodreadsG } from "react-icons/fa";
 import { FaGithub } from "react-icons/fa";
 import { FaPaypal } from "react-icons/fa";
+import MOOSE from "../../assets/images/brandon-moose.png";
 
 import { styled } from "@mui/material/styles";
 
@@ -27,9 +28,7 @@ const Footer = () => {
 
   return (
     <footer id="footer">
-      <a href="/#" className="footer__logo">
-        Brandonrhayes
-      </a>
+      <img className="footer__moose" src={MOOSE} alt="" />
 
       <ul className="permalinks">
         <li>

@@ -266,20 +266,86 @@ img {
 }
 
 .brandon__text {
+  position: relative;
   width: 100%;
+  margin-top: 2rem;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.brandon__text-field,
+.brandon__text-haze {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* The studio plate only lights the fade, and it is clipped to this box
+   so it cannot cross the footer line. */
+.brandon__text-field {
+  filter: blur(26px);
+  transform: scale(1.04);
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 20%,
+    #000 42%,
+    transparent 62%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 20%,
+    #000 42%,
+    transparent 62%
+  );
+}
+
+.brandon__text-haze {
+  filter: blur(14px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 12%,
+    #000 28%,
+    #000 48%,
+    transparent 70%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 12%,
+    #000 28%,
+    #000 48%,
+    transparent 70%
+  );
 }
 
 .brandon__text-image {
-  overflow: hidden;
-  transform: translate(0, 7rem);
-  transition: (var(--transition));
-
-  mask-image: radial-gradient(
-    ellipse 80% 45%,
-    var(--color-bg) 5%,
-    var(--color-bg) 20%,
-    transparent 80%,
-    transparent
+  position: relative;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center center;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 16%,
+    rgba(0, 0, 0, 0.55) 32%,
+    #000 52%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 16%,
+    rgba(0, 0, 0, 0.55) 32%,
+    #000 52%,
+    #000 100%
   );
 }
 
@@ -341,19 +407,4 @@ img {
     margin-bottom: 2rem;
   }
 
-  .brandon__text {
-    transform: translate(0, 9rem);
-  }
-
-  .brandon__text-image {
-    transform: translate(0, 5rem);
-
-    mask-image: radial-gradient(
-      ellipse 80% 55%,
-      var(--color-bg) 0%,
-      var(--color-bg) 15%,
-      transparent 80%,
-      transparent
-    );
-  }
 }

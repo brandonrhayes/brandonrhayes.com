@@ -1,28 +1,38 @@
 /* A glass pane rather than a solid blue slab, so the page ends in the same
    material it is built from. */
 footer {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: var(--glass-shine);
-    padding: 3rem 0;
+    padding: 3rem 0 6.5rem;
     text-align: center;
     font-size: 0.9rem;
-    margin-top: 7rem;
+    margin-top: 0;
+}
+
+.footer__moose {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(22rem, 70vw);
+    height: auto;
+    transform: translate(-50%, -50%);
+    opacity: 0.135;
+    pointer-events: none;
+}
+
+footer > :not(.footer__moose) {
+    position: relative;
+    z-index: 1;
 }
 footer a {
     color: var(--color-light);
 }
 footer a:hover {
-    color: var(--color-white);
-}
-
-.footer__logo {
-    font-size: 2rem;
-    font-weight: 500;
-    margin-bottom: 2rem;
-    display: block;
     color: var(--color-white);
 }
 
@@ -65,7 +75,7 @@ footer a:hover {
  /* ================ MEDIA QUERIES (SMALL DEVICES) ================ */
  @media screen and (max-width: 600px) {
     footer {
-        margin-top: 10rem;
+        margin-top: 0;
     }
 
     .permalinks {
