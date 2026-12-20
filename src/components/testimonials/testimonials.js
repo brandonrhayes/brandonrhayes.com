@@ -1,6 +1,6 @@
 import Michael from '../../assets/headshots/Michael.jpeg';
 import Mo from '../../assets/headshots/Mo.webp';
-import Markus from '../../assets/headshots/Markus.jpeg';
+import Markus from '../../assets/headshots/Markus.webp';
 import Bogi from '../../assets/headshots/Bogi.webp';
 import Akeshala from '../../assets/headshots/Akeshala.jpeg';
 import Rajitha from '../../assets/headshots/Rajitha.jpeg';

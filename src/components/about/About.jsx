@@ -1,19 +1,19 @@
 import "./about.scss";
 import { useState, useEffect, useRef } from "react";
-import ME2 from "../../assets/images/brandon-kilimanjaro.jpg";
-import ME3 from "../../assets/images/brandon-kc-conference.jpg";
-import ME4 from "../../assets/images/Brandon Talk Data To Me Color.jpg";
-import ME5 from "../../assets/images/brandon-smutwood.jpg";
-import ME6 from "../../assets/images/brandon-ifma-sales.jpg";
-import ME7 from "../../assets/images/brandon-friends-lake.jpg";
-import ME8 from "../../assets/images/brandon-summit-arms-crossed.jpg";
-import ME9 from "../../assets/images/brandon-panel.jpg";
-import ME10 from "../../assets/images/brandon-heli-skiing.jpg";
-import TRAIN from "../../assets/images/brandon-train.jpg";
-import POWDER from "../../assets/images/brandon-powder.jpg";
-import HOCKEY from "../../assets/images/brandon-pond-hockey.jpg";
-import LAKE from "../../assets/images/brandon-lake-friends.jpg";
-import PORTRAIT from "../../assets/images/brandon-portrait.jpg";
+import ME2 from "../../assets/images/brandon-kilimanjaro.webp";
+import ME3 from "../../assets/images/brandon-kc-conference.webp";
+import ME4 from "../../assets/images/Brandon Talk Data To Me Color.webp";
+import ME5 from "../../assets/images/brandon-smutwood.webp";
+import ME6 from "../../assets/images/brandon-ifma-sales.webp";
+import ME7 from "../../assets/images/brandon-friends-lake.webp";
+import ME8 from "../../assets/images/brandon-summit-arms-crossed.webp";
+import ME9 from "../../assets/images/brandon-panel.webp";
+import ME10 from "../../assets/images/brandon-heli-skiing.webp";
+import TRAIN from "../../assets/images/brandon-train.webp";
+import POWDER from "../../assets/images/brandon-powder.webp";
+import HOCKEY from "../../assets/images/brandon-pond-hockey.webp";
+import LAKE from "../../assets/images/brandon-lake-friends.webp";
+import PORTRAIT from "../../assets/images/brandon-portrait.webp";
 import {
   FaUserNinja,
   FaMagic,

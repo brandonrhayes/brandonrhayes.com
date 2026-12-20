@@ -2,7 +2,7 @@ import Header from "./components/header/Header";
 import Particles from "./components/header/Particles";
 import Nav from "./components/nav/Nav";
 import About from "./components/about/About";
-import BRANDONTEXT from "./assets/images/brandon-wordmark.jpg";
+import BRANDONTEXT from "./assets/images/brandon-wordmark.webp";
 import BRANDONFIELD from "./assets/images/brandon-field.jpg";
 import Scene from "./components/scene/Scene";
 import SCENE_MOUNTAIN from "./assets/images/scene-moose-mountain.jpg";
