@@ -1,36 +1,31 @@
-import { useEffect, useState } from 'react';
 import './pagenotfound.scss';
 import SAFARI_ME from '../../assets/images/brandon-safari.webp';
+import SCENE from '../../assets/images/moose-watermark.webp';
+import SCENE_SM from '../../assets/images/moose-watermark-1200.webp';
 
 const PageNotFound = () => {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <div>
-    <div className="page-notfound-wrapper">
-      <div className="notfound-content">
-        <h1>404</h1>
-        <h3>This page is missing in action</h3>
-        <p className="notfound-note">It's okay. Every explorer gets lost sometimes...</p>
-        <a href="/" className="btn btn-primary">
-          Guide Me Home
-        </a>
+    <main className="notfound">
+      <div className="page-notfound-wrapper">
+        <div className="notfound-content">
+          {/* The moose is part of the frost: blurred and faint inside the card. */}
+          <img
+            className="notfound-card-moose"
+            src={SCENE_SM}
+            srcSet={`${SCENE_SM} 1200w, ${SCENE} 2400w`}
+            sizes="(min-width: 600px) 32rem, 90vw"
+            alt=""
+          />
+          <h1>404</h1>
+          <h2 className="notfound-title">This page is missing in action</h2>
+          <p className="notfound-note">It's okay. Every explorer gets lost sometimes...</p>
+          <a href="/" className="btn btn-primary">
+            Guide Me Home
+          </a>
+        </div>
       </div>
-      
-    </div>
-        <img
-        src={SAFARI_ME}
-        alt="Brandon on safari"
-        className="notfound-logo"
-        style={{ transform: `translateY(${scrollY * 0.1}px)` }}
-      />
-    </div>
+      <img src={SAFARI_ME} alt="Brandon on safari" className="notfound-logo" />
+    </main>
   );
 };
 
