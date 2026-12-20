@@ -60,7 +60,7 @@ const About = () => {
   const images = [
     { src: PORTRAIT, alt: "Brandon Hayes", position: "50% 28%" },
     { src: HOCKEY, alt: "Playing hockey on a frozen lake", position: "62% 46%" },
-    { src: ME4, alt: "Talk data to me", position: "50% 15%" },
+    { src: ME4, alt: "In a \"Talk data to me\" T-shirt, holding a coffee", position: "50% 15%" },
     { src: TRAIN, alt: "In the doorway of a train in Sri Lanka", position: "40% 32%" },
     {
       src: ME9,
@@ -69,13 +69,13 @@ const About = () => {
     },
     { src: POWDER, alt: "Skiing powder through the trees", position: "50% 42%" },
     { src: LAKE, alt: "With friends on a frozen mountain lake", position: "50% 40%" },
-    { src: ME3, alt: "Conference in KC" },
-    { src: ME2, alt: "Kilimanjaro" },
-    { src: ME6, alt: "Running Sales at IFMA" },
+    { src: ME3, alt: "With the Kansas City Chiefs mascot at a trade show" },
+    { src: ME2, alt: "Holding a Cut+Dry banner on the summit of Kilimanjaro" },
+    { src: ME6, alt: "Running the Cut+Dry booth at IFMA" },
     { src: ME10, alt: "Heli-skiing with a friend in the mountains" },
     { src: ME8, alt: "Arms crossed on a mountain summit" },
-    { src: ME7, alt: "With friends at the lake" },
-    { src: ME5, alt: "Smutwood" },
+    { src: ME7, alt: "Dressed up with two friends beside a lake" },
+    { src: ME5, alt: "On a ridge near Smutwood Peak, above alpine lakes" },
   ];
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(null);
@@ -187,7 +187,7 @@ const About = () => {
   return (
     <>
       <section id="about">
-        <h2>About Brandon</h2>
+        <h2>About Me</h2>
         <p className="section__lede">0→1 Product Leadership | AI/ML & Marketplace Platforms | $2M+ to 9-Figure Impact</p>
 
         <div className="container about__cards">
@@ -195,36 +195,21 @@ const About = () => {
             <FaHandsHelping className="icon" />
             <h3 className="about__card-title">Organizational Leadership</h3>
             <small>
-              {LifeLeadYears}+ years building products and teams. Led teams of
-              20+ shipping products that scaled 500x. Presented platform
-              strategy to hundreds of executives, directly funding roadmap.
-              Started on warehouse floors in 2013, funded my education through
-              operations. Every product decision I make accounts for people
-              doing real work.
+              {LifeLeadYears}+ years leading people, starting on warehouse floors in 2013 to pay for my education. I've led teams of 20+ that shipped products which scaled 500x. My platform strategy, presented to hundreds of executives, funded the roadmap. Every product decision I make accounts for the people doing the work.
             </small>
           </article>
           <article className="about__card">
             <FaUserNinja className="icon" />
             <h3 className="about__card-title">Product Management</h3>
             <small>
-              {PMYears}+ years shipping 0-to-1 products that generate revenue.
-              Built AdTech platform from zero to $2M+ revenue. Drove 9-figure
-              GMV impact through search redesign in 1 month. Shipped
-              industry-first LLM products with 90% adoption. Led 300+ user
-              interviews. Specializing in marketplace platforms, AI integration,
-              and turning ambiguity into traction.
+              {PMYears}+ years shipping 0→1 products that make money. I built an ad-tech platform from zero to $2M+ in revenue. A search redesign I shipped in one month drove 9-figure GMV impact. I launched industry-first LLM products that reached 90% adoption and led 300+ user interviews. I specialize in marketplace platforms and AI.
             </small>
           </article>
           <article className="about__card">
             <FaMagic className="icon" />
             <h3 className="about__card-title">Systems & Operations</h3>
             <small>
-              {ageYears}+ years automating processes and scaling platforms.
-              Architected platform primitives (RBAC, feature flags, dynamic
-              schemas) scaling from 1 template to 10K+ requirements. Reduced
-              defect rates 60% through design systems. Automated processes
-              saving 50%+ staff time. Built systems that scale because I know
-              what breaks when products grow.
+              {ageYears}+ years automating processes and scaling platforms. I designed the platform building blocks (permissions, feature flags, dynamic schemas) that took one template to 10K+ requirements. Design systems cut defect rates by 60%, and automation saved 50%+ of staff time. I know what breaks when a product grows, so I build for it early.
             </small>
           </article>
         </div>
@@ -238,16 +223,13 @@ const About = () => {
               it's the one I get hired for.
             </p>
             <p>
-              Directing people who build isn't the same skill as building. I
-              get in and build, with a team or, lately, directly with AI
-              tools, because I don't trust a solution I haven't gotten my
-              hands into.
+              Directing people who build is a different skill from building. I still build, with a team or, lately, with AI tools, because I don't trust a solution I haven't had my hands in. This year that meant shipping thousands of lines of production code.
             </p>
             <p>
-              A solution that delights the customer but breaks finance,
-              legal, or a legacy system isn't a solution; it's a delayed
-              failure. I've spent as much time in compliance and systems
-              conversations as in user interviews.
+              A solution that delights customers but breaks finance, legal or a legacy system is a delayed failure. I've spent as much time in compliance and systems conversations as in user interviews.
+            </p>
+            <p>
+              Every launch has a second and third effect. Before I ship, I ask who gets more support tickets, which metric starts getting gamed, and what the team will have to maintain a year from now. The feature is the first effect. The rest decide whether it works.
             </p>
           </div>
         </div>
@@ -327,7 +309,7 @@ const About = () => {
                 type="button"
                 className="about__carousel-btn about__carousel-btn--prev"
                 onClick={goToPrevious}
-                aria-label="Previous image"
+                aria-label="Previous photo"
               >
                 <FaChevronLeft />
               </button>
@@ -335,7 +317,7 @@ const About = () => {
                 type="button"
                 className="about__carousel-btn about__carousel-btn--next"
                 onClick={goToNext}
-                aria-label="Next image"
+                aria-label="Next photo"
               >
                 <FaChevronRight />
               </button>
@@ -353,7 +335,7 @@ const About = () => {
                 className="show btn2"
                 onClick={() => setBioExpanded(true)}
               >
-                Continue Reading <FaChevronDown />
+                Read more <FaChevronDown />
               </button>
             ) : (
               <button
@@ -362,7 +344,7 @@ const About = () => {
                 className="hide btn2"
                 onClick={handleHideBio}
               >
-                Hide <FaChevronUp />
+                Show less <FaChevronUp />
               </button>
             )}
             <div className={`paragraph ${bioExpanded ? "expanded" : ""}`}>

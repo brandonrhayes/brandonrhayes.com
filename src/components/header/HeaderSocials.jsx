@@ -23,7 +23,7 @@ const HeaderSocials = () => {
         </a>
       </GlassTooltip>
 
-      <GlassTooltip title="Connect on Instagram">
+      <GlassTooltip title="Follow on Instagram">
         <a
           href="https://www.instagram.com/brandonrhayes"
           target="_blank"
@@ -33,7 +33,7 @@ const HeaderSocials = () => {
         </a>
       </GlassTooltip>
 
-      <GlassTooltip title="Reach out">
+      <GlassTooltip title="Email me">
         <a
           href="mailto:hello@brandonrhayes.com"
           target="_blank"
@@ -57,7 +57,7 @@ const HeaderSocials = () => {
         </a>
       </GlassTooltip>
 
-      <GlassTooltip title="See what I've been developing">
+      <GlassTooltip title="See what I'm building">
         <a
           href="https://www.github.com/brandonrhayes"
           target="_blank"

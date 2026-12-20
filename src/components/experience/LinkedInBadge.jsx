@@ -18,7 +18,7 @@ const LinkedInBadge = () => {
       <div className="linkedin-badge__info">
         <img
           src={headshot}
-          alt={"Brandon Smiling"}
+          alt="Brandon Hayes"
           className="linkedin-badge__headshot"
         />
         <div>

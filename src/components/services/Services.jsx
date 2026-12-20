@@ -20,11 +20,15 @@ const Services = () => {
             </li>
             <li>
               <AiOutlineCheck className="service__list-icon" />
-              <p>Scaling ML features that hold up against real data</p>
+              <p>ML features that hold up against real data</p>
             </li>
             <li>
               <AiOutlineCheck className="service__list-icon" />
-              <p>Building AI features people actually trust enough to use</p>
+              <p>AI features people trust enough to use</p>
+            </li>
+            <li>
+              <AiOutlineCheck className="service__list-icon" />
+              <p>Knowing when not to reach for an LLM</p>
             </li>
             <li>
               <AiOutlineCheck className="service__list-icon" />
@@ -34,10 +38,7 @@ const Services = () => {
               <AiOutlineCheck className="service__list-icon" />
               <p>Technical product requirements & documentation</p>
             </li>
-            <li>
-              <AiOutlineCheck className="service__list-icon" />
-              <p>Knowing when not to reach for an LLM</p>
-            </li>
+            
           </ul>
 
           <div className="preaction">
@@ -59,7 +60,7 @@ const Services = () => {
           <ul className="service__list">
             <li>
               <AiOutlineCheck className="service__list-icon" />
-              <p>Building & launching new products from scratch</p>
+              <p>Launching new products from scratch</p>
             </li>
             <li>
               <AiOutlineCheck className="service__list-icon" />
@@ -79,7 +80,7 @@ const Services = () => {
             </li>
             <li>
               <AiOutlineCheck className="service__list-icon" />
-              <p>Executive & team presentations</p>
+              <p>Getting executives and teams behind the plan</p>
             </li>
           </ul>
 
@@ -102,11 +103,11 @@ const Services = () => {
           <ul className="service__list">
             <li>
               <AiOutlineCheck className="service__list-icon" />
-              <p>Product strategy audits & optimization</p>
+              <p>Strategy audits that find what's capping your growth</p>
             </li>
             <li>
               <AiOutlineCheck className="service__list-icon" />
-              <p>Revenue architecture & growth metrics</p>
+              <p>Revenue models & growth metrics</p>
             </li>
             <li>
               <AiOutlineCheck className="service__list-icon" />
