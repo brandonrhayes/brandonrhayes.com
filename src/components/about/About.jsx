@@ -91,31 +91,55 @@ const About = () => {
     });
   };
 
-  // Auto-play carousel (optional - can be disabled)
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
-    }, 5000); // Change image every 5 seconds
+  // Auto-play carousel. Any manual move (arrows, dots, swipe) pauses it,
+  // and it resumes only after the visitor leaves it alone for a while.
+  // Hovering with a mouse also holds it. Each slide gets a full interval,
+  // so autoplay never fires right after a manual move.
+  const AUTOPLAY_MS = 5000;
+  const RESUME_AFTER_MS = 12000;
+  const [userPaused, setUserPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const resumeTimerRef = useRef(null);
 
-    return () => clearInterval(interval);
-  }, [images.length]);
+  const pauseAutoplay = () => {
+    setUserPaused(true);
+    clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(
+      () => setUserPaused(false),
+      RESUME_AFTER_MS,
+    );
+  };
+
+  useEffect(() => () => clearTimeout(resumeTimerRef.current), []);
+
+  useEffect(() => {
+    if (userPaused || hovered) return;
+    const timer = setTimeout(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, AUTOPLAY_MS);
+    return () => clearTimeout(timer);
+  }, [currentIndex, userPaused, hovered, images.length]);
 
   const goToPrevious = () => {
+    pauseAutoplay();
     setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? images.length - 1 : prevIndex - 1,
     );
   };
 
   const goToNext = () => {
+    pauseAutoplay();
     setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
   };
 
   const goToSlide = (index) => {
+    pauseAutoplay();
     setCurrentIndex(index);
   };
 
   // Touch handlers for mobile swipe
   const handleTouchStart = (e) => {
+    pauseAutoplay();
     setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
   };
@@ -208,7 +232,11 @@ const About = () => {
 
         <div className="container about__container">
           <div className="about__me-wrapper">
-            <div className="about__me">
+            <div
+              className="about__me"
+              onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+              onPointerLeave={() => setHovered(false)}
+            >
               <div className="about__carousel">
                 <div
                   className="about__carousel-container"
