@@ -47,5 +47,3 @@ Ask first before anything you can't undo: deleting branches with unmerged work, 
 ## Backlog
 
 Keep this list short and honest. Remove a row in the PR that finishes it. Fix stale rows as soon as you find them.
-
-- Make the social links match across header, footer and contact
