@@ -2,9 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import "./header.scss";
 // Each photo is pre-cropped to the window's 6:7 shape so the shoulders
 // reach both edges and the cut-out runs off the bottom of the frame.
-import SUIT from "../../assets/images/hero-suit.png";
-import JACKET from "../../assets/images/hero-jacket.png";
-import MOUNTAIN from "../../assets/images/hero-mountain.png";
+import SERIOUS from "../../assets/images/hero-serious.png";
+import SETBACK from "../../assets/images/hero-setback.png";
 
 function ImageSwitcher() {
   const [isHovered, setIsHovered] = useState(false);
@@ -12,9 +11,8 @@ function ImageSwitcher() {
   const intervalRef = useRef(null);
 
   const images = [
-    { src: SUIT, alt: "Brandon Hayes in a suit" },
-    { src: JACKET, alt: "Brandon in a ski jacket, arms crossed" },
-    { src: MOUNTAIN, alt: "Brandon on top of a mountain" },
+    { src: SERIOUS, alt: "Brandon Hayes" },
+    { src: SETBACK, alt: "Brandon in a ski jacket, arms crossed" },
   ];
 
   // Auto-rotation every 4 seconds

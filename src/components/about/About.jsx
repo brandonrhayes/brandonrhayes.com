@@ -1,6 +1,5 @@
 import "./about.scss";
 import { useState, useEffect, useRef } from "react";
-import ME1 from "../../assets/images/Brandon On Site.PNG";
 import ME2 from "../../assets/images/Brandon Takes CutandDry Atop Kilimanjaro.JPG";
 import ME3 from "../../assets/images/Brandon and Daniel at Conference in KC.PNG";
 import ME4 from "../../assets/images/Brandon Talk Data To Me Color.jpg";
@@ -10,6 +9,11 @@ import ME7 from "../../assets/images/Brandon and Friends.JPG";
 import ME8 from "../../assets/images/Brandon Arms Crossed on Mountain.jpg";
 import ME9 from "../../assets/images/Brandon Moderating Panel.jpg";
 import ME10 from "../../assets/images/Brandon Heli Skiing.jpg";
+import TRAIN from "../../assets/images/brandon-train.jpg";
+import POWDER from "../../assets/images/brandon-powder.jpg";
+import HOCKEY from "../../assets/images/brandon-pond-hockey.jpg";
+import LAKE from "../../assets/images/brandon-lake-friends.jpg";
+import PORTRAIT from "../../assets/images/brandon-portrait.jpg";
 import {
   FaUserNinja,
   FaMagic,
@@ -49,21 +53,27 @@ const About = () => {
   const ageYears = calculateYearsBetween(coopDate);
 
   // Carousel state
+  // Follows the bio: the person, the lake he grew up on, the work,
+  // the trips, and back to the people. Similar frames stay apart.
   const images = [
-    { src: ME1, alt: "Professional headshot" },
-    { src: ME2, alt: "Kilimanjaro" },
-    { src: ME3, alt: "Conference in KC" },
+    { src: PORTRAIT, alt: "Brandon Hayes", position: "50% 28%" },
+    { src: HOCKEY, alt: "Playing hockey on a frozen lake", position: "62% 46%" },
+    { src: ME4, alt: "Talk data to me", position: "50% 15%" },
+    { src: TRAIN, alt: "In the doorway of a train in Sri Lanka", position: "40% 32%" },
     {
       src: ME9,
       alt: "Moderating a panel of restaurant operators",
       position: "0% 50%",
     },
-    { src: ME4, alt: "Talk data to me", position: "50% 15%" },
-    { src: ME5, alt: "Smutwood" },
-    { src: ME10, alt: "Heli-skiing with a friend in the mountains" },
+    { src: POWDER, alt: "Skiing powder through the trees", position: "50% 42%" },
+    { src: LAKE, alt: "With friends on a frozen mountain lake", position: "50% 40%" },
+    { src: ME3, alt: "Conference in KC" },
+    { src: ME2, alt: "Kilimanjaro" },
     { src: ME6, alt: "Running Sales at IFMA" },
-    { src: ME7, alt: "Friends" },
+    { src: ME10, alt: "Heli-skiing with a friend in the mountains" },
     { src: ME8, alt: "Arms crossed on a mountain summit" },
+    { src: ME7, alt: "With friends at the lake" },
+    { src: ME5, alt: "Smutwood" },
   ];
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(null);
