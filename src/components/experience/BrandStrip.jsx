@@ -52,7 +52,6 @@ const LogoRow = ({ hidden = false }) => (
 
 const BrandStrip = () => (
   <div className="brand-strip">
-    <p className="brand-strip__label">Brands I&apos;ve worked on</p>
     {/* Two copies so the loop is seamless; the second is hidden from screen readers. */}
     <div className="brand-strip__viewport">
       <div className="brand-strip__track">
