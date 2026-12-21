@@ -19,7 +19,7 @@ const Contact = () => {
         >
           <article className="contact__option">
             <FaRegCalendarPlus className="contact__option-icon" />
-            <h3>Schedule a Conversation</h3>
+            <h3>Book a Call</h3>
             <p className="contact__option-detail">Video or in person</p>
             <span className="contact__option-cta">Find a time</span>
           </article>
