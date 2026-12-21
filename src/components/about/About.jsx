@@ -208,7 +208,7 @@ const About = () => {
             </p>
             <p>
               <strong className="about__thinking-lead">Build to stay honest</strong>
-              I’d rather prove an idea than describe it. Building shows me the trade-offs before they get expensive. I work AI-native, and at Cut+Dry and OpenTable it took my teams’ build cycles from weeks to days. On our AI assistant I owned the requirements, the front end and the tests that grade its answers, so the one backend engineer on the project could stay on the agent.
+              I’d rather prove an idea than describe it. Building shows me the trade-offs before they get expensive. I work AI-native, and at Cut+Dry and OpenTable it took my teams’ build cycles from weeks to days. On our AI assistant I owned the requirements, the front end and the tests that grade its answers, so the one engineer on the product could stay on the agent.
             </p>
             <p>
               <strong className="about__thinking-lead">Solve for the whole system</strong>
