@@ -106,6 +106,18 @@ const About = () => {
       step: forward <= neighbourCount / 2 ? 1 : -1,
     });
   }
+  // Slide the strip with the Web Animations API rather than remounting it,
+  // so a keyboard user's focus stays on the dot they pressed.
+  const dotsRef = useRef(null);
+  useEffect(() => {
+    const strip = dotsRef.current;
+    if (!strip || !dotWindow.step) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    strip.animate(
+      [{ transform: `translateX(${dotWindow.step * 24}px)` }, { transform: "none" }],
+      { duration: 450, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+    );
+  }, [dotWindow]);
   const bioToggleRef = useRef(null);
 
   const handleHideBio = () => {
@@ -314,11 +326,7 @@ const About = () => {
                   >
                     {paused ? <FaPlay /> : <FaPause />}
                   </button>
-                  <div
-                    className="about__carousel-dots"
-                    key={currentIndex}
-                    style={{ "--dot-step": dotWindow.step }}
-                  >
+                  <div className="about__carousel-dots" ref={dotsRef}>
                     {[-2, -1, 0, 1, 2].map((offset) => {
                       const index = (currentIndex + offset + images.length) % images.length;
                       return (
@@ -326,7 +334,11 @@ const About = () => {
                           type="button"
                           key={offset}
                           className={`about__carousel-indicator about__carousel-indicator--${Math.abs(offset)}`}
-                          onClick={() => goToSlide(index)}
+                          onClick={() => {
+                            goToSlide(index);
+                            // The chosen photo moves to the middle dot, so focus follows it.
+                            requestAnimationFrame(() => dotsRef.current?.children[2]?.focus());
+                          }}
                           aria-label={`Show photo ${index + 1} of ${images.length}`}
                           aria-current={offset === 0 ? "true" : undefined}
                         />

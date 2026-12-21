@@ -237,20 +237,6 @@
 .about__carousel-dots {
   display: flex;
   align-items: center;
-  animation: about-dots-step var(--glass-ease) both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-@keyframes about-dots-step {
-  from {
-    transform: translateX(calc(var(--dot-step, 0) * 24px));
-  }
-  to {
-    transform: none;
-  }
 }
 
 .about__carousel-indicator {
