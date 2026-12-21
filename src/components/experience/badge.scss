@@ -1,24 +1,56 @@
 @use "../../styles/glass" as *;
 
-.resume-badge__logo {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--color-white);
-  font-size: 1.5rem;
-}
-
 .resume-badge {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   width: 100%;
   height: 100%;
   @include glass(var(--radius-panel));
   @include glass-hover;
-  text-align: center;
+  text-align: left;
+  color: var(--color-white);
+}
+
+.resume-badge__kicker {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-primary);
+}
+
+.resume-badge__body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+}
+
+.resume-badge__icon {
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 1rem;
+  display: flex;
   align-items: center;
   justify-content: center;
-  align-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid var(--color-bg-variant);
+  font-size: 1.75rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.resume-badge__name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.resume-badge__meta {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--color-light);
 }
 
 .linkedin-badge {
@@ -86,8 +118,9 @@
     max-width: 100%;
     min-height: 80px;
   }
-  .resume-badge__logo {
-    font-size: 1rem;
+  .resume-badge__icon {
+    width: 5.5rem;
+    height: 5.5rem;
   }
   .linkedin-badge__logo {
     width: 4rem;
@@ -106,6 +139,11 @@
     .linkedin-badge__headshot {
       width: 4rem;
       height: 4rem;
+    }
+    .resume-badge__icon {
+      width: 4rem;
+      height: 4rem;
+      font-size: 1.25rem;
     }
   }
 }
