@@ -369,7 +369,7 @@ const About = () => {
                 )}
             </div>
             <div className="fade"></div>
-            <a href="#contact" className="btn btn-primary">
+            <a href="mailto:hello@brandonrhayes.com" className="btn btn-primary">
               Email me
             </a>
           </div>
