@@ -229,17 +229,21 @@ const About = () => {
           <h3>How I Think About Product</h3>
           <div className="about__thinking-grid">
             <p>
+              <strong className="about__thinking-lead">Find the real problem</strong>
               Most people can point at the pain. Spotting the actual problem
               underneath it, the one worth solving, is a different skill, and
               it&apos;s the one I get hired for.
             </p>
             <p>
+              <strong className="about__thinking-lead">Build to stay honest</strong>
               Directing people who build is a different skill from building. I still build, with a team or, lately, with AI tools, because I don&apos;t trust a solution I haven&apos;t had my hands in. This year that meant shipping thousands of lines of production code.
             </p>
             <p>
+              <strong className="about__thinking-lead">Solve for the whole system</strong>
               A solution that delights customers but breaks finance, legal or a legacy system is a delayed failure. I&apos;ve spent as much time in compliance and systems conversations as in user interviews.
             </p>
             <p>
+              <strong className="about__thinking-lead">Plan for the second effect</strong>
               Every launch has a second and third effect. Before I ship, I ask who gets more support tickets, which metric starts getting gamed, and what the team will have to maintain a year from now. The feature is the first effect. The rest decide whether it works. Letting teams choose when a daily digest arrived cut opt-outs by almost two-thirds.
             </p>
           </div>
