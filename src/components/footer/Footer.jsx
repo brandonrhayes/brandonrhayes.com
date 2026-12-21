@@ -8,6 +8,7 @@ import { FaGoodreadsG } from "react-icons/fa";
 import { FaGithub } from "react-icons/fa";
 import { FaPaypal } from "react-icons/fa";
 import MOOSE from "../../assets/images/brandon-moose.webp";
+import EmailLink from "../common/EmailLink";
 
 
 const getCurrentYear = () => {
@@ -61,13 +62,9 @@ const Footer = () => {
           </a>
         </GlassTooltip>
         <GlassTooltip title="Email me">
-          <a
-            href="mailto:hello@brandonrhayes.com"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <EmailLink>
             <FaPaperPlane size={15} />
-          </a>
+          </EmailLink>
         </GlassTooltip>
         <GlassTooltip title="Follow on Twitter">
           <a

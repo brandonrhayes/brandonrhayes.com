@@ -7,6 +7,7 @@ import {
 } from "react-icons/fa";
 // import { FaTwitter } from "react-icons/fa";
 import GlassTooltip from "../tooltip/GlassTooltip";
+import EmailLink from "../common/EmailLink";
 
 const HeaderSocials = () => {
 
@@ -33,13 +34,9 @@ const HeaderSocials = () => {
       </GlassTooltip>
 
       <GlassTooltip title="Email me" placement="right">
-        <a
-          href="mailto:hello@brandonrhayes.com"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <EmailLink>
           <FaPaperPlane size={35} />
-        </a>
+        </EmailLink>
       </GlassTooltip>
 
       {/* <GlassTooltip title = 'Connect with Brandon on Twitter'>

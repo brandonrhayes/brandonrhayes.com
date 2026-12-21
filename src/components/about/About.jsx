@@ -6,14 +6,12 @@ import ME4 from "../../assets/images/Brandon Talk Data To Me Color.webp";
 import ME5 from "../../assets/images/brandon-smutwood.webp";
 import ME6 from "../../assets/images/brandon-ifma-sales.webp";
 import ME7 from "../../assets/images/brandon-friends-lake.webp";
-import ME8 from "../../assets/images/brandon-summit-arms-crossed.webp";
 import ME9 from "../../assets/images/brandon-panel.webp";
 import ME10 from "../../assets/images/brandon-heli-skiing.webp";
 import TRAIN from "../../assets/images/brandon-train.webp";
 import POWDER from "../../assets/images/brandon-powder.webp";
 import HOCKEY from "../../assets/images/brandon-pond-hockey.webp";
 import LAKE from "../../assets/images/brandon-lake-friends.webp";
-import PORTRAIT from "../../assets/images/brandon-portrait.webp";
 import {
   FaChevronLeft,
   FaChevronRight,
@@ -24,13 +22,14 @@ import {
 } from "react-icons/fa";
 import { PiUsersThree, PiRocketLaunch, PiGearSix } from "react-icons/pi";
 import { paragraph } from "./About_Me";
+import EmailLink from "../common/EmailLink";
 
 const About = () => {
   // Carousel state
-  // Follows the bio: the person, the lake he grew up on, the work,
-  // the trips, and back to the people. Similar frames stay apart.
+  // Follows the bio: the lake he grew up on, the work, the trips, and
+  // back to the people. Similar frames stay apart. The two hero photos
+  // are left out so they don't repeat.
   const images = [
-    { src: PORTRAIT, alt: "Brandon Hayes", position: "50% 28%" },
     { src: HOCKEY, alt: "Playing hockey on a frozen lake", position: "62% 46%" },
     { src: ME4, alt: "In a \"Talk data to me\" T-shirt, holding a coffee", position: "50% 15%" },
     { src: TRAIN, alt: "In the doorway of a train in Sri Lanka", position: "40% 32%" },
@@ -45,7 +44,6 @@ const About = () => {
     { src: ME2, alt: "Holding a Cut+Dry banner on the summit of Kilimanjaro" },
     { src: ME6, alt: "Running the Cut+Dry booth at IFMA" },
     { src: ME10, alt: "Heli-skiing with a friend in the mountains" },
-    { src: ME8, alt: "Arms crossed on a mountain summit" },
     { src: ME7, alt: "Dressed up with two friends beside a lake" },
     { src: ME5, alt: "On a ridge near Smutwood Peak, above alpine lakes" },
   ];
@@ -374,9 +372,7 @@ const About = () => {
                 )}
             </div>
             <div className="fade"></div>
-            <a href="mailto:hello@brandonrhayes.com" className="btn btn-primary">
-              Email me
-            </a>
+            <EmailLink className="btn btn-primary">Email me</EmailLink>
           </div>
         </div>
       </section>
