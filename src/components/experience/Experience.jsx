@@ -17,8 +17,9 @@ import PH_MILLING from "../../assets/logos/ph-milling.png";
 
 // Every role, newest first. `featured` roles show by default; the rest
 // appear under "Show all roles". Company, title and years only: LinkedIn and
-// the résumé carry the detail. `scale` evens out logos with padding; `mark`
-// logos are small symbols, so the name shows beside them.
+// the résumé carry the detail. Every row shows a logo in place of the name;
+// `scale` evens out logos with padding, and `mark` logos are small symbols
+// that get a taller box.
 const ROLES = [
   { company: "OpenTable", logo: OPENTABLE, scale: 1.3, title: "Senior Product Manager", years: "2026 – now", featured: true },
   { company: "Cut+Dry", logo: CUT_DRY, title: "Lead Product Manager", years: "2021 – 2025", featured: true },
@@ -30,7 +31,6 @@ const ROLES = [
     logo: PEPSICO,
     title: "Supply Chain Engineer",
     years: "2018",
-    brands: "Quaker, Cap’n Crunch",
     featured: true,
   },
   { company: "ECL", logo: ECL, mark: true, title: "Junior Engineer", years: "2018" },
@@ -39,7 +39,6 @@ const ROLES = [
     logo: MONDELEZ,
     title: "Biscuit Plant Engineer",
     years: "2017",
-    brands: "Oreo, Chips Ahoy!, belVita, Dad’s",
     featured: true,
   },
   { company: "Bruce Power", logo: BRUCE_POWER, scale: 1.2, title: "Junior Project Manager", years: "2015" },
@@ -57,31 +56,18 @@ const Experience = () => {
         <ol className="roles" id="roles-list">
           {ROLES.filter((role) => showAll || role.featured).map((role) => (
             <li className="roles__row" key={role.company}>
-              {/* The logo stands in for the company name; roles without one show the name. */}
+              {/* The logo stands in for the company name. */}
               <span className="roles__company">
-                {role.logo && role.mark ? (
-                  <>
-                    <img className="roles__mark" src={role.logo} alt="" loading="lazy" decoding="async" />
-                    {role.company}
-                  </>
-                ) : role.logo ? (
-                  <img
-                    src={role.logo}
-                    alt={role.company}
-                    style={role.scale ? { height: `${1.5 * role.scale}rem` } : undefined}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  role.company
-                )}
+                <img
+                  className={role.mark ? "roles__mark" : undefined}
+                  src={role.logo}
+                  alt={role.company}
+                  style={role.scale ? { height: `${1.5 * role.scale}rem` } : undefined}
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
-              <span className="roles__title">
-                {role.title}
-                {role.brands && (
-                  <span className="roles__brands">{role.brands}</span>
-                )}
-              </span>
+              <span className="roles__title">{role.title}</span>
               <span className="roles__years">{role.years}</span>
             </li>
           ))}

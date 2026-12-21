@@ -43,20 +43,13 @@
   }
 
   img.roles__mark {
-    height: 1.75rem;
-    max-width: 2.5rem;
+    height: 2.25rem;
+    max-width: 4rem;
   }
 }
 
 .roles__title {
   color: rgba(255, 255, 255, 0.85);
-}
-
-.roles__brands {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.85rem;
-  color: var(--color-light);
 }
 
 .roles__years {
