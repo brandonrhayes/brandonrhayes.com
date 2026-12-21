@@ -15,9 +15,6 @@ import HOCKEY from "../../assets/images/brandon-pond-hockey.webp";
 import LAKE from "../../assets/images/brandon-lake-friends.webp";
 import PORTRAIT from "../../assets/images/brandon-portrait.webp";
 import {
-  FaUserNinja,
-  FaMagic,
-  FaHandsHelping,
   FaChevronLeft,
   FaChevronRight,
   FaChevronDown,
@@ -25,6 +22,7 @@ import {
   FaPause,
   FaPlay,
 } from "react-icons/fa";
+import { PiUsersThree, PiRocketLaunch, PiGearSix } from "react-icons/pi";
 import { paragraph } from "./About_Me";
 
 function calculateYearsBetween(pastDate) {
@@ -188,22 +186,40 @@ const About = () => {
 
         <div className="container about__cards">
           <article className="about__card">
-            <FaHandsHelping className="icon" />
-            <h3 className="about__card-title">Organizational Leadership</h3>
+            <p className="about__card-stat">
+              <span className="about__card-number">500x</span>
+              <span className="about__card-label">growth on products my teams shipped</span>
+            </p>
+            <h3 className="about__card-title">
+              <PiUsersThree className="about__card-icon" aria-hidden="true" />
+              Organizational Leadership
+            </h3>
             <small>
               {LifeLeadYears}+ years leading people, starting on warehouse floors in 2013 to pay for my education. I&apos;ve led teams of 20+ that shipped products which scaled 500x. My platform strategy, presented to hundreds of executives, funded the roadmap. Every product decision I make accounts for the people doing the work.
             </small>
           </article>
           <article className="about__card">
-            <FaUserNinja className="icon" />
-            <h3 className="about__card-title">Product Management</h3>
+            <p className="about__card-stat">
+              <span className="about__card-number">$2M+</span>
+              <span className="about__card-label">ad-tech revenue, built from zero</span>
+            </p>
+            <h3 className="about__card-title">
+              <PiRocketLaunch className="about__card-icon" aria-hidden="true" />
+              Product Management
+            </h3>
             <small>
               {PMYears}+ years shipping 0→1 products that make money. I built an ad-tech platform from zero to $2M+ in revenue. A search redesign I shipped in one month drove 9-figure GMV impact. I launched industry-first LLM products that reached 90% adoption and led 300+ user interviews. I specialize in marketplace platforms and AI.
             </small>
           </article>
           <article className="about__card">
-            <FaMagic className="icon" />
-            <h3 className="about__card-title">Systems & Operations</h3>
+            <p className="about__card-stat">
+              <span className="about__card-number">60%</span>
+              <span className="about__card-label">fewer defects from design systems I built</span>
+            </p>
+            <h3 className="about__card-title">
+              <PiGearSix className="about__card-icon" aria-hidden="true" />
+              Systems & Operations
+            </h3>
             <small>
               {ageYears}+ years automating processes and scaling platforms. I designed the platform building blocks (permissions, feature flags, dynamic schemas) that took one template to 10K+ requirements. Design systems cut defect rates by 60%, and automation saved 50%+ of staff time. I turned 10+ scattered feedback streams into one scored backlog. I know what breaks when a product grows, so I build for it early.
             </small>
