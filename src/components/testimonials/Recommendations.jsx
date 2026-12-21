@@ -257,15 +257,16 @@ const Recommendations = () => {
                         rel="noreferrer"
                         className="btn2 recommendations__card__source"
                       >
-                        <FaLinkedin aria-hidden="true" /> See on LinkedIn
+                        <FaLinkedin aria-hidden="true" /> Read on LinkedIn
                       </a>
                     ) : rec.sourceType === "file" ? (
                       <a
                         href={rec.sourceUrl}
-                        download
+                        target="_blank"
+                        rel="noreferrer"
                         className="btn2 recommendations__card__source"
                       >
-                        <FaCloudDownloadAlt aria-hidden="true" /> Download letter (PDF)
+                        <FaCloudDownloadAlt aria-hidden="true" /> Read full letter (PDF)
                       </a>
                     ) : null}
                   </div>
