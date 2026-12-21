@@ -4,9 +4,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  align-self: center;
   width: 100%;
-  height: auto;
+  height: 100%;
   padding: 1.6rem 1.25rem;
   @include glass(var(--radius-panel));
   @include glass-hover;
