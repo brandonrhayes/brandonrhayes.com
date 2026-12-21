@@ -11,10 +11,7 @@
   @include glass(var(--radius-panel));
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* push last element to bottom */
 }
-
-
 
 .service__head {
   // Tinted glass: the brand gradient at low strength, so the head reads as
@@ -49,31 +46,25 @@
   margin-bottom: 0.8rem;
 }
 
-.preaction {
-  margin: 0.5rem;
-  margin-bottom: 2.5rem;
-  display: grid;
-  gap: 0.2rem;
-  justify-content: center;
-  text-align: center;
-}
-
-.action {
-  margin: 0.5rem;
-  margin-bottom: 2.5rem;
-  display: grid;
-  gap: 0.5rem;
-  justify-content: center;
-  text-align: center;
-}
-
-.preaction__text {
+// The outcome sits at the bottom of each card, so the three line up.
+.service__outcome {
+  margin: auto 1.5rem 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-weight: 500;
+  text-align: center;
+}
+
+.services__action {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
 }
 
 .service__list-icon {
+  flex-shrink: 0;
   color: var(--color-primary);
-  margin-top: 2px;
+  margin-top: 0.3rem;
 }
 
 .service__list p {
@@ -89,7 +80,7 @@
   }
 
   .service__head h3 {
-    font-size: 0.9rem;
+    font-size: 1.3rem;
   }
 
   .service__list {
