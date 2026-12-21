@@ -17,7 +17,9 @@ const root = createRoot(rootElement);
 const redirect = sessionStorage.redirect;
 if (redirect) {
   delete sessionStorage.redirect;
-  window.history.replaceState(null, null, redirect);
+  // "//host/path" reads as another site's address, which replaceState rejects
+  // with an error that leaves the page blank. Keep a single leading slash.
+  window.history.replaceState(null, null, redirect.replace(/^\/+/, '/'));
 }
 
 root.render(
