@@ -58,7 +58,7 @@ const Contact = () => {
           <article className="contact__option">
             <FaPaperPlane className="contact__option-icon" />
             <h3>Email</h3>
-            <p className="contact__option-detail">Email me</p>
+            <p className="contact__option-detail">Send me a note</p>
             <span className="contact__option-cta">Email me</span>
           </article>
         </EmailLink>
