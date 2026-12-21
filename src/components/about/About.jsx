@@ -22,6 +22,7 @@ import {
 } from "react-icons/fa";
 import { PiUsersThree, PiRocketLaunch, PiGearSix } from "react-icons/pi";
 import { paragraph } from "./About_Me";
+import EmailLink from "../common/EmailLink";
 
 function calculateYearsBetween(pastDate) {
   const today = new Date();
@@ -370,9 +371,7 @@ const About = () => {
                 )}
             </div>
             <div className="fade"></div>
-            <a href="mailto:hello@brandonrhayes.com" className="btn btn-primary">
-              Email me
-            </a>
+            <EmailLink className="btn btn-primary">Email me</EmailLink>
           </div>
         </div>
       </section>

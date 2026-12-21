@@ -3,6 +3,7 @@ import { FaPaperPlane } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
 import { FaRegCalendarPlus } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
+import EmailLink, { emailAddress } from "../common/EmailLink";
 
 const Contact = () => {
   return (
@@ -53,19 +54,14 @@ const Contact = () => {
           </article>
         </a>
 
-        <a
-          href="mailto:hello@brandonrhayes.com"
-          target="_blank"
-          rel="noreferrer"
-          className="contact__option-link"
-        >
+        <EmailLink className="contact__option-link">
           <article className="contact__option">
             <FaPaperPlane className="contact__option-icon" />
             <h3>Email</h3>
-            <p className="contact__option-detail">hello@brandonrhayes.com</p>
+            <p className="contact__option-detail">{emailAddress()}</p>
             <span className="contact__option-cta">Email me</span>
           </article>
-        </a>
+        </EmailLink>
       </div>
       {/*END OF CONTACT OPTIONS */}
     </section>
