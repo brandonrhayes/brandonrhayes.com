@@ -23,9 +23,10 @@ import Yumantha from '../../assets/headshots/Yumantha.jpeg'
 export const testimonials = [
   {
     name: "Chuck Ellis",
-    role: "Chief Data Scientist, Co-Founder @ Cut+Dry Inc.",
-    date: "August 18, 2025",
-    relationship: "Chuck was senior to Brandon but didn't manage directly",
+    role: "Chief Data Scientist & Co-Founder",
+    company: "Cut+Dry",
+    date: "Aug 2025",
+    relationship: "Senior colleague",
     text: `I’ve been lucky enough to get to work closely with Brandon for nearly 3 years... [We] teamed up on product content, 
             eCommerce, manufacturer marketing, search, GPO strategy... [He] is the single most prolific and productive talent 
             I have worked with in over 30 years of data strategy & development. Looked at in a different way, I’ve never known a colleague
@@ -49,15 +50,15 @@ export const testimonials = [
             will be contributing to Cut+Dry’s revenues for years to come. I’ve had the honor of writing dozens of [recommendations]
             in my long career. It just turned out that this one is the most laudatory of all.
 `,
-    source: "Recommendation",
     sourceType: "file",          // 'linkedin' or 'file'
     sourceUrl: recommendationfromChuckEllis,
     avatar: ChuckEllis
   },{
     name: "Yumantha De Silva",
-    role: "Tech Lead @ Cut+Dry",
-    date: "August 17, 2025",
-    relationship: "Yumantha reported directly to Brandon",
+    role: "Tech Lead",
+    company: "Cut+Dry",
+    date: "Aug 2025",
+    relationship: "Reported to Brandon",
     text: `... Brandon brings a true product-first mindset, always encouraging the team to build for the future rather than just the
             immediate need. He has the rare ability to manage multiple projects at once, handle customer relationships with ease, and 
             keep the team motivated through open communication and a people-first approach. As an engineering lead, I found it incredibly
@@ -68,15 +69,15 @@ export const testimonials = [
             Our conversations, both about work and beyond, were always meaningful and enjoyable, and over time he became a good friend.
             I would love the opportunity to work with him again and recommend him wholeheartedly as a product leader who elevates
             both the product and the people around him.`,
-    source: "Recommendation",
     sourceType: "linkedin",          // 'linkedin' or 'file'
     sourceUrl: "https://linkedin.com/in/brandonrhayes",
     avatar: Yumantha
   },{
     name: "Hasitha Senevirathne",
-    role: "Associate Product Manager @ Cut+Dry",
-    date: "August 17, 2025",
-    relationship: "Hasitha reported directly to Brandon",
+    role: "Associate Product Manager",
+    company: "Cut+Dry",
+    date: "Aug 2025",
+    relationship: "Reported to Brandon",
     text: `... [Brandon] became an incredible mentor, guiding me through my first major product launch. 
             His ability to break down complex problems into clear, actionable steps while keeping the big picture in mind helped
             me grow tremendously as a product manager. \n\n
@@ -89,16 +90,16 @@ export const testimonials = [
             What sets Brandon apart is his combination of strategic thinking and genuine investment in people development.
             He created an environment where I felt safe to ask questions, make mistakes, and grow. His mentoring approach helped me
              develop critical PM skills like stakeholder management, data-driven decision-making, and strategic communication...`,
-    source: "Recommendation",
     sourceType: "linkedin",          // 'linkedin' or 'file'
     sourceUrl: "https://linkedin.com/in/brandonrhayes",
     avatar: HasithaS
   },
   {
     name: "Michael Sheng",
-    role: "Software Engineer @ Cut+Dry",
-    date: "August 16, 2025",
-    relationship: "Michael reported directly to Brandon",
+    role: "Software Engineer",
+    company: "Cut+Dry",
+    date: "Aug 2025",
+    relationship: "Reported to Brandon",
     text: `... I can confidently say [Brandon's] one of the strongest product leaders I’ve ever worked with.
 
             [He] is incredibly skilled at making data-driven decisions to create the best possible experience for the user.
@@ -111,16 +112,16 @@ export const testimonials = [
 
             Above all, Brandon leads with passion and loyalty. As an engineer on his team, Brandon fosters an environment
             where people feel supported and driven to do their best work.`,
-    source: "Recommendation",
     sourceType: "linkedin",          // 'linkedin' or 'file'
     sourceUrl: "https://linkedin.com/in/brandonrhayes",
     avatar: Michael
   },
   {
     name: "Mohamad Agha",
-    role: "Senior Software Engineer @ Cut+Dry",
-    date: "August 16, 2025",
-    relationship: "Mohamad reported directly to Brandon",
+    role: "Senior Software Engineer",
+    company: "Cut+Dry",
+    date: "Aug 2025",
+    relationship: "Reported to Brandon",
     text: `Working with Brandon at Cut+Dry was one of the most rewarding experiences of my career. 
             As Product Lead, he had a clear and compelling vision for the platform’s direction; one that
             inspired confidence and consistently resulted in products our customers truly valued.
@@ -138,16 +139,16 @@ export const testimonials = [
             I always believed in his ability to create user-friendly, feature-rich products, and time and again,
             he delivered. Brandon is a leader with vision, execution, and the kind of energy that makes you look
             forward to the next day.`,
-    source: "Recommendation",
     sourceType: "linkedin",          // 'linkedin' or 'file'
     sourceUrl: "https://linkedin.com/in/brandonrhayes",
     avatar: Mo
   },
   {
     name: "Rajitha Wanshika",
-    role: "Software Engineer @ Cut+Dry",
-    date: "August 15, 2025",
-    relationship: "Rajitha reported directly to Brandon",
+    role: "Software Engineer",
+    company: "Cut+Dry",
+    date: "Aug 2025",
+    relationship: "Reported to Brandon",
     text: `... From the beginning, [Brandon] created an environment where engineers could consistently do their best work by balancing
             trust and autonomy with a clear vision... His leadership style empowered me to take ownership
             of high-impact initiatives, knowing I had his full support and guidance when navigating challenges.
@@ -166,16 +167,16 @@ export const testimonials = [
             Beyond product delivery, Brandon has been a thoughtful mentor, regularly checking in on my professional growth and
             overall well-being. His feedback was always constructive, specific, and actionable, which helped me develop as an
             engineer...`,
-    source: "Recommendation",
     sourceType: "linkedin",          // 'linkedin' or 'file'
     sourceUrl: "https://linkedin.com/in/brandonrhayes",
     avatar:  Rajitha
   },
   {
     name: "Izabella Garcia",
-    role: "Product Marketing @ Cut+Dry",
-    date: "August 14, 2025",
-    relationship: "Izabella worked with Brandon, but on different teams",
+    role: "Product Marketing",
+    company: "Cut+Dry",
+    date: "Aug 2025",
+    relationship: "Peer on another team",
     text: `I really enjoyed working with Brandon at Cut+Dry! As his PMM counterpart, I appreciated how
             easy he made collaboration - we always had great discussions about strategy and next steps,
             and he has a gift for breaking down complex concepts and sharing the technical details behind
@@ -189,16 +190,16 @@ export const testimonials = [
 
             Brandon is the kind of product manager who makes cross-functional work actually enjoyable - 
             I'd jump at the chance to work with him again!`,
-    source: "Recommendation",
     sourceType: "linkedin",          // 'linkedin' or 'file'
     sourceUrl: "https://linkedin.com/in/brandonrhayes",
     avatar: Izabella
   },
   {
     name: "Akeshala Marasinghe",
-    role: "Senior Software Engineer @ Cut+Dry",
-    date: "August 14, 2025",
-    relationship: "Akeshala reported directly to Brandon",
+    role: "Senior Software Engineer",
+    company: "Cut+Dry",
+    date: "Aug 2025",
+    relationship: "Reported to Brandon",
     text: `I had the privilege of working closely with Brandon in a pod he led that focused on ideating, 
             developing, and launching a space for brands to engage more effectively with operators. 
             At the time, I was a junior engineer, and Brandon fostered a collaborative and supportive
@@ -206,16 +207,16 @@ export const testimonials = [
             making it easier for the team to approach complex problems. One of Brandon’s standout
             qualities is his attention to detail—whenever he introduced an idea, it was thoroughly
             thought through, well-documented, and easy for [us] to translate into action.`,
-    source: "Recommendation",
     sourceType: "linkedin",          // 'linkedin' or 'file'
     sourceUrl: "https://linkedin.com/in/brandonrhayes",
     avatar: Akeshala
   },
   {
     name: "Bogika Siriwardana",
-    role: "Product Designer @ Cut+Dry",
-    date: "May 4, 2025",
-    relationship: "Bogika reported directly to Brandon",
+    role: "Product Designer",
+    company: "Cut+Dry",
+    date: "May 2025",
+    relationship: "Reported to Brandon",
     text: `I had the privilege of working under Brandon’s leadership, and it quickly became clear that he was more than
             just a strong contributor. He was a force who elevated everyone around him. He brought a rare combination
             of clear vision, strategic and logical thinking, and a strong sense of perfectionism (though I’ll admit, 
@@ -229,30 +230,30 @@ export const testimonials = [
             If you’re looking for a leader who not only drives results but also brings out the best in those around him, 
             Brandon was that person. I’m grateful for the experience of working with him and look forward to seeing the
             continued impact he’ll have wherever he goes.`,
-    source: "Recommendation",
     sourceType: "linkedin",          // 'linkedin' or 'file'
     sourceUrl: "https://linkedin.com/in/brandonrhayes",
     avatar: Bogi
   },
   {
     name: "Markus Hamann",
-    role: "Co-Founder @ CloudSafaris",
-    date: "January 23, 2019",
-    relationship: "Markus worked with Brandon on the same team",
+    role: "Co-Founder",
+    company: "CloudSafaris",
+    date: "Jan 2019",
+    relationship: "Teammate",
     text: `Brandon is a natural-born leader who can create a clear vision for a team's success and allow individuals to reach
             new heights with their performance. He is a highly motivated thinker who can find solutions to both analytical and
             abstract problems. With a conscious mindset that understands the impact technology will have in the future, I am
             excited to see the great contributions Brandon will make.`,
-    source: "Recommendation",
     sourceType: "linkedin",          // 'linkedin' or 'file'
     sourceUrl: "https://linkedin.com/in/brandonrhayes",
     avatar: Markus
   },
   {
-    name: "Nancy Mattys, B.A., B.Ed.",
-    role: "Student Council Advisor, English Teacher",
-    date: "January 23, 2017",
-    relationship: "Brandon reported directly to Nancy",
+    name: "Nancy Mattys",
+    role: "English Teacher & Student Council Advisor",
+    company: "John Diefenbaker Senior School",
+    date: "Jan 2017",
+    relationship: "Brandon's advisor",
     text: `... [Brandon] is a remarkable young man with many great attributes that will make an outstanding asset to your establishment.
             I have known [him] since 2012 when he was a student in my Grade 10 Academic English class.  He has always been
             determined to improve his skills and to produce high quality work... Brandon especially
@@ -266,16 +267,16 @@ export const testimonials = [
             It is very easy to speak highly of this young man.  He is respectful, hardworking, enthusiastic, cooperative, kind,
             creative and innovative. He takes instruction well, learns quickly, takes responsibility for projects and follows through. ...
 `,
-    source: "Recommendation",
     sourceType: "file",
     sourceUrl: recommendationFromNancy
   },
 
   {
     name: "Kevin Kelly",
-    role: "CFO & EVP, Finance and Commercial Services @ Bruce Power",
-    date: "June 23, 2015",
-    relationship: "Kevin was senior to Brandon but didn't manage directly",
+    role: "CFO & EVP, Finance and Commercial Services",
+    company: "Bruce Power",
+    date: "Jun 2015",
+    relationship: "Senior colleague",
     text: `... [Brandon] joined both Finance and Supply Chain divisions at Bruce Power ... to explore ... opportunities within
             the Commercial Services side of a large company. ... [My] organization shared nothing less than positive words 
             on his behalf.
@@ -292,15 +293,15 @@ export const testimonials = [
             and going beyond the call of duty in the interest and safety of himself, other employees, and the company.
             Although Brandon will not see the completion of this project during his term, the momentum he has put into
             the mission will drive the project to completion and in the future lead by example...`,
-    source: "Recommendation",
     sourceType: "file",
     sourceUrl: recommendationFromKevinKelly,
     avatar: KevinKelly
   },{
     name: "Harry Hall",
-    role: "Vice President, Supply Chain @ Bruce Power",
-    date: "June 18, 2015",
-    relationship: "Harry was senior to Brandon but didn't manage directly",
+    role: "Vice President, Supply Chain",
+    company: "Bruce Power",
+    date: "Jun 2015",
+    relationship: "Senior colleague",
     text: `... During [Brandon's] time at Bruce Power Brandon has demonstrated initiative, team work, and patience while being assigned
             various activities within both [finance and supply chain]. In particular he distinguished himself in supporting the Supply
             Chain Warehouse team in reorganizing the Compressed Gas Storage area to become more streamlined and efficient.
@@ -314,16 +315,16 @@ export const testimonials = [
             without dropping any balls. Key to Brandon's success is his strong communication skills, his willingness to ask
             questions while communicating progress, problems and potential delays with many on-going events. Brandon is an
             intelligent personable young man who was well liked by all in the workplace...`,
-    source: "Recommendation",
     sourceType: "file",
     sourceUrl: recommendationFromHarryHall,
     avatar: HarryHall
   },
   {
     name: "Hal Fraser",
-    role: "Department Manager, Supply Chain @ Bruce Power",
-    date: "June 18, 2015",
-    relationship: "Brandon reported directly to Hal",
+    role: "Department Manager, Supply Chain",
+    company: "Bruce Power",
+    date: "Jun 2015",
+    relationship: "Brandon's manager",
     text: `... While at Bruce Power, Brandon provided his admirable work ethic to many activities.
             ... Upgrading our Compressed Gas Storage Facility to a higher standard was one of the major
             projects that Brandon independently pushed to complete on behalf of [my team]. 
@@ -335,15 +336,15 @@ export const testimonials = [
             willingness to jump in and support any task. A key to Brandon's success is his strong communication
             skills which he continually demonstrated in communicating progress, problems and potential delays
             with many on-going projects...`,
-    source: "Recommendation",
     sourceType: "file",
     sourceUrl: recommendationFromHalFraser,
   },
   {
-    name: "Mac Khamis, CPA, CMA, B.A. (Hons), Dip. MRS",
-    role: "Plant Controller - Finance @ Bruce Power",
-    date: "June 12th, 2015",
-    relationship: "Mac was senior to Brandon but didn't manage directly",
+    name: "Mac Khamis",
+    role: "Plant Controller, Finance",
+    company: "Bruce Power",
+    date: "Jun 2015",
+    relationship: "Senior colleague",
     text: `Brandon ... joined our Finance team at Bruce Power in mid-April ... [and] ... 
             took over the responsibility to compile and issue a set of weekly reports on a high-profile
             initiative for our company ... from an outgoing college ... student. \n\n
@@ -352,15 +353,15 @@ export const testimonials = [
             high quality standard. Brandon was always conscientious in keeping me informed of any potential data issues
             impacting the reports and displayed a good questioning attitude when the dataset for one of the crews was
             distorted to due to a system permissions issue which was quickly cleared up. ...`,
-    source: "Recommendation",
     sourceType: "file",
     sourceUrl: recommendationFromMacKhamis,
   },
   {
     name: "Orie Good",
-    role: "Rapid Response EIT @ Bruce Power",
-    date: "May 20th, 2015",
-    relationship: "Brandon reported directly to Orie",
+    role: "Rapid Response EIT",
+    company: "Bruce Power",
+    date: "May 2015",
+    relationship: "Brandon's manager",
     text: `Brandon worked with the Bruce A Rapid Response Engineering Team (RRET) ... to identify his preferred education
             and career path, and to gain real world experience in a
             fast paced and highly demanding work environment. Brandon demonstrated exceptional written and
@@ -376,7 +377,6 @@ export const testimonials = [
             I am confident that Brandon has the innate skills and abilities that will make him successful in all future
             endeavors. This, again coupled with his eager attitude and ability to digest new information, will allow him
             to meet continued challenges and develop into an integral member of any company.`,
-    source: "Recommendation",
     sourceType: "file",
     sourceUrl: recommendationFromOrieGood,
     avatar: OrieGood

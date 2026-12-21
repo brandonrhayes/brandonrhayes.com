@@ -227,7 +227,7 @@ const Recommendations = () => {
                     {rec.avatar ? (
                       <img
                         src={rec.avatar}
-                        alt={rec.name}
+                        alt=""
                         className="recommendations__card__avatar"
                       />
                     ) : (
@@ -242,10 +242,12 @@ const Recommendations = () => {
                       <p className="recommendations__card__role">
                         {rec.role}
                       </p>
-                      <p className="recommendations__card__relationship">
-                        {rec.relationship}
+                      <p className="recommendations__card__company">
+                        {rec.company}
                       </p>
-                      <p className="recommendations__card__date">{rec.date}</p>
+                      <p className="recommendations__card__meta">
+                        {rec.relationship} · {rec.date}
+                      </p>
                     </div>
 
                     {rec.sourceType === "linkedin" ? (
@@ -255,7 +257,7 @@ const Recommendations = () => {
                         rel="noreferrer"
                         className="btn2 recommendations__card__source"
                       >
-                        <FaLinkedin /> {rec.source}
+                        <FaLinkedin aria-hidden="true" /> See on LinkedIn
                       </a>
                     ) : rec.sourceType === "file" ? (
                       <a
@@ -263,7 +265,7 @@ const Recommendations = () => {
                         download
                         className="btn2 recommendations__card__source"
                       >
-                        <FaCloudDownloadAlt /> {rec.source}
+                        <FaCloudDownloadAlt aria-hidden="true" /> Download letter (PDF)
                       </a>
                     ) : null}
                   </div>
