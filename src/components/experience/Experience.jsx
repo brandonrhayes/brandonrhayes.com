@@ -18,12 +18,11 @@ import PH_MILLING from "../../assets/logos/ph-milling.png";
 // Every role, newest first. `featured` roles show by default; the rest
 // appear under "Show all roles". Company, title and years only: LinkedIn and
 // the résumé carry the detail. Every row shows a logo in place of the name.
-// `scale` evens out padding, `mark` is a symbol, `lockup` is a mark plus
-// its name, and `ink` is a logo already colored for the dark card.
+// `scale` evens out padding, `mark` is a symbol, and `lockup` is a wide logo.
 const ROLES = [
   { company: "OpenTable", logo: OPENTABLE, scale: 1.25, title: "Senior Product Manager", years: "2026 – now", featured: true },
   { company: "Cut+Dry", logo: CUT_DRY, title: "Lead Product Manager", years: "2021 – 2025", featured: true },
-  { company: "ParkKing", logo: PARKKING, ink: true, title: "Founder & CEO", years: "2020 – 2021", featured: true },
+  { company: "ParkKing", logo: PARKKING, scale: 1.55, title: "Founder & CEO", years: "2020 – 2021", featured: true },
   { company: "Wayfair", logo: WAYFAIR, title: "Data Analyst", years: "2020", featured: true },
   { company: "GHD", logo: GHD, mark: true, title: "Process Engineer", years: "2019" },
   {
@@ -67,7 +66,7 @@ const Experience = () => {
               {/* The logo stands in for the company name. */}
               <span className="roles__company">
                 <img
-                  className={[role.mark && "roles__mark", role.lockup && "roles__lockup", role.ink && "roles__ink"].filter(Boolean).join(" ") || undefined}
+                  className={[role.mark && "roles__mark", role.lockup && "roles__lockup"].filter(Boolean).join(" ") || undefined}
                   src={role.logo}
                   alt={role.name || role.company}
                   style={role.scale ? { height: `${1.65 * role.scale}rem` } : undefined}
