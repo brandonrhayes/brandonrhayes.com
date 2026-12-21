@@ -33,7 +33,14 @@ const ROLES = [
     years: "2018",
     featured: true,
   },
-  { company: "ECL", logo: ECL, mark: true, title: "Junior Engineer", years: "2018" },
+  {
+    company: "ECL",
+    name: "Electrical Contacts Limited",
+    logo: ECL,
+    mark: true,
+    title: "Junior Engineer",
+    years: "2018",
+  },
   {
     company: "Mondelēz International",
     logo: MONDELEZ,
@@ -61,11 +68,12 @@ const Experience = () => {
                 <img
                   className={role.mark ? "roles__mark" : undefined}
                   src={role.logo}
-                  alt={role.company}
+                  alt={role.name ? "" : role.company}
                   style={role.scale ? { height: `${1.65 * role.scale}rem` } : undefined}
                   loading="lazy"
                   decoding="async"
                 />
+                {role.name && <span className="roles__legal">{role.name}</span>}
               </span>
               <span className="roles__title">{role.title}</span>
               <span className="roles__years">{role.years}</span>
