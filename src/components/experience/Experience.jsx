@@ -18,10 +18,9 @@ import PH_MILLING from "../../assets/logos/ph-milling.png";
 // Every role, newest first. `featured` roles show by default; the rest
 // appear under "Show all roles". Company, title and years only: LinkedIn and
 // the résumé carry the detail. Every row shows a logo in place of the name.
-// `scale` evens out padding, `mark` is a symbol with a taller box, and
-// `crop` drops a tagline baked into the file.
+// `scale` evens out padding, and `mark` is a symbol with a taller box.
 const ROLES = [
-  { company: "OpenTable", logo: OPENTABLE, crop: true, title: "Senior Product Manager", years: "2026 – now", featured: true },
+  { company: "OpenTable", logo: OPENTABLE, scale: 1.25, title: "Senior Product Manager", years: "2026 – now", featured: true },
   { company: "Cut+Dry", logo: CUT_DRY, title: "Lead Product Manager", years: "2021 – 2025", featured: true },
   { company: "ParkKing", logo: PARKKING, mark: true, title: "Founder & CEO", years: "2020 – 2021", featured: true },
   { company: "Wayfair", logo: WAYFAIR, title: "Data Analyst", years: "2020", featured: true },
@@ -60,11 +59,7 @@ const Experience = () => {
               {/* The logo stands in for the company name. */}
               <span className="roles__company">
                 <img
-                  className={
-                    [role.mark && "roles__mark", role.crop && "roles__crop"]
-                      .filter(Boolean)
-                      .join(" ") || undefined
-                  }
+                  className={role.mark ? "roles__mark" : undefined}
                   src={role.logo}
                   alt={role.company}
                   style={role.scale ? { height: `${1.65 * role.scale}rem` } : undefined}
