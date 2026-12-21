@@ -216,7 +216,7 @@ const About = () => {
             </p>
             <p>
               <strong className="about__thinking-lead">Plan for the second effect</strong>
-              Every launch has a second and third effect. Before I ship, I ask who gets more support tickets, which metric gets gamed, and what the team maintains a year from now. For our AI assistant I designed the feedback loops before launch. Every answer is observable, so the team sees what fails and improves it week over week.
+              Every launch has a second and third effect. Before I ship, I ask who gets more support tickets, which metric gets gamed, and what the team maintains a year from now. When I let restaurants choose when their daily digest arrived, opt-outs fell from 22% to 8%, and 86% kept it on after a month.
             </p>
           </div>
         </div>
