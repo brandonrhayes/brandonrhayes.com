@@ -25,33 +25,7 @@ import {
 import { PiUsersThree, PiRocketLaunch, PiGearSix } from "react-icons/pi";
 import { paragraph } from "./About_Me";
 
-function calculateYearsBetween(pastDate) {
-  const today = new Date();
-  const past = new Date(pastDate);
-
-  // Calculate the difference in years
-  let years = today.getFullYear() - past.getFullYear();
-
-  // Adjust if the current month and day are before the past month and day
-  const isBefore =
-    today.getMonth() < past.getMonth() ||
-    (today.getMonth() === past.getMonth() && today.getDate() < past.getDate());
-
-  if (isBefore) {
-    years--;
-  }
-
-  return years;
-}
-
 const About = () => {
-  const PMDate = "2021/06/30";
-  const PMYears = calculateYearsBetween(PMDate);
-  const LifeLeadDate = "2013/09/01";
-  const LifeLeadYears = calculateYearsBetween(LifeLeadDate);
-  const coopDate = "2017/04/01";
-  const ageYears = calculateYearsBetween(coopDate);
-
   // Carousel state
   // Follows the bio: the person, the lake he grew up on, the work,
   // the trips, and back to the people. Similar frames stay apart.
@@ -194,7 +168,7 @@ const About = () => {
               Organizational Leadership
             </h3>
             <small>
-              {LifeLeadYears}+ years leading people, starting on warehouse floors in 2013 to pay for my education. I&apos;ve led teams of 20+ that shipped products which scaled 500x. My platform strategy, presented to hundreds of executives, funded the roadmap. Every product decision I make accounts for the people doing the work.
+              I’ve led people since 2013, starting on warehouse floors to pay for school. At Cut+Dry I ran a six-person product pod with hiring authority and got 20+ stakeholders behind one partner launch, which pulled the ad roadmap forward a year. I set the strategy, then stay close enough to the work to change it.
             </small>
           </article>
           <article className="about__card">
@@ -207,7 +181,7 @@ const About = () => {
               Product Management
             </h3>
             <small>
-              {PMYears}+ years shipping 0→1 products that make money. I built an ad-tech platform from zero to $2M+ in revenue. A search redesign I shipped in one month drove 9-figure GMV impact. I launched industry-first LLM products that reached 90% adoption and led 300+ user interviews. I specialize in marketplace platforms and AI.
+              I ship 0→1 products that make money. A search redesign I took from build to full launch in one month drove 9-figure GMV impact. I launched an industry-first LLM sales agent that reached 90% adoption. This year I took an AI assistant for restaurant teams from idea to production in one quarter. It answers 80% of questions on its own, and 48% of users come back.
             </small>
           </article>
           <article className="about__card">
@@ -220,7 +194,7 @@ const About = () => {
               Systems & Operations
             </h3>
             <small>
-              {ageYears}+ years automating processes and scaling platforms. I designed the platform building blocks (permissions, feature flags, dynamic schemas) that took one template to 10K+ requirements. Design systems cut defect rates by 60%, and automation saved 50%+ of staff time. I turned 10+ scattered feedback streams into one scored backlog. I know what breaks when a product grows, so I build for it early.
+              I ship small, then scale what works. This year I replaced a 1.8-star Android app: it went from under a third of what the iPad app could do to three-quarters, and weekly active restaurants rose 4.4 points. At Cut+Dry, I built the schemas and transaction engine behind 10K+ categories and 1.2M+ rewards, and the syndication engine that moved 1M+ products across a three-sided marketplace.
             </small>
           </article>
         </div>
@@ -230,21 +204,19 @@ const About = () => {
           <div className="about__thinking-grid">
             <p>
               <strong className="about__thinking-lead">Find the real problem</strong>
-              Most people can point at the pain. Spotting the actual problem
-              underneath it, the one worth solving, is a different skill, and
-              it&apos;s the one I get hired for.
+              Most people can point at the pain. My job is finding the problem underneath it. At Cut+Dry our ads product wasn’t getting used. 100+ interviews and the usage data pointed past the ads to the product data under them, so we pivoted to fix that first. It became the foundation that made monetization work.
             </p>
             <p>
               <strong className="about__thinking-lead">Build to stay honest</strong>
-              Directing people who build is a different skill from building. I still build, with a team or, lately, with AI tools, because I don&apos;t trust a solution I haven&apos;t had my hands in. This year that meant shipping thousands of lines of production code.
+              I’d rather prove an idea than describe it. Building shows me the trade-offs before they get expensive. I work AI-native, and at Cut+Dry and OpenTable it took my teams’ build cycles from weeks to days. On our AI assistant I owned the requirements, the front end and the tests that grade its answers, so our only backend engineer could stay on the agent.
             </p>
             <p>
               <strong className="about__thinking-lead">Solve for the whole system</strong>
-              A solution that delights customers but breaks finance, legal or a legacy system is a delayed failure. I&apos;ve spent as much time in compliance and systems conversations as in user interviews.
+              A solution that delights customers but breaks finance, legal or a legacy system is a delayed failure. AI raises the stakes. Before our assistant went live, I set its release gates from scratch: kill switches, allowlists, and a rule that every failure we catch becomes a permanent test. That’s how we shipped in one quarter without betting the brand on it.
             </p>
             <p>
               <strong className="about__thinking-lead">Plan for the second effect</strong>
-              Every launch has a second and third effect. Before I ship, I ask who gets more support tickets, which metric starts getting gamed, and what the team will have to maintain a year from now. The feature is the first effect. The rest decide whether it works. Letting teams choose when a daily digest arrived cut opt-outs by almost two-thirds.
+              Every launch has a second and third effect. Before I ship, I ask who gets more support tickets, which metric gets gamed, and what the team maintains a year from now. For our AI assistant I designed the feedback loops before launch. Every answer is observable, so the team sees what fails and improves it week over week.
             </p>
           </div>
         </div>
