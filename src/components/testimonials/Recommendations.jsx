@@ -5,7 +5,7 @@ import {
   FaAngleRight,
   FaAngleLeft,
   FaLinkedin,
-  FaCloudDownloadAlt,
+  FaRegFileAlt,
   FaUserNinja,
   FaChevronDown,
   FaPause,
@@ -266,7 +266,7 @@ const Recommendations = () => {
                         rel="noreferrer"
                         className="btn2 recommendations__card__source"
                       >
-                        <FaCloudDownloadAlt aria-hidden="true" /> Read full letter (PDF)
+                        <FaRegFileAlt aria-hidden="true" /> Read full letter (PDF)
                       </a>
                     ) : null}
                   </div>
