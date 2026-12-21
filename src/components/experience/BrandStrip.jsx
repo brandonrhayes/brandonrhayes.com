@@ -15,23 +15,23 @@ import CAPN_CRUNCH from "../../assets/logos/capn-crunch.png";
 import BELVITA from "../../assets/logos/belvita.png";
 
 // Brands from the roles above. Logos render in one white tone so no single
-// brand colour dominates. Add a logo here and it joins the strip; `scale`
-// evens out logos whose artwork has extra padding or a tagline.
+// brand colour dominates. Add a logo here and it joins the strip. They all
+// fit the same box (brand-strip.scss), so trim new artwork to its edges.
 const BRANDS = [
-  { name: "OpenTable", src: OPENTABLE, scale: 1.3 },
-  { name: "Booking Holdings", src: BOOKING, scale: 1.3 },
-  { name: "Cut+Dry", src: CUT_DRY, scale: 0.9 },
+  { name: "OpenTable", src: OPENTABLE },
+  { name: "Booking Holdings", src: BOOKING },
+  { name: "Cut+Dry", src: CUT_DRY },
   { name: "Wayfair", src: WAYFAIR },
   { name: "PepsiCo", src: PEPSICO },
-  { name: "Quaker", src: QUAKER, scale: 1.7 },
-  { name: "Cap’n Crunch", src: CAPN_CRUNCH, scale: 1.3 },
+  { name: "Quaker", src: QUAKER },
+  { name: "Cap’n Crunch", src: CAPN_CRUNCH },
   { name: "Mondelēz International", src: MONDELEZ },
-  { name: "Oreo", src: OREO, scale: 1.3 },
-  { name: "Chips Ahoy!", src: CHIPS_AHOY, scale: 1.7 },
-  { name: "belVita", src: BELVITA, scale: 1.1 },
-  { name: "General Mills", src: GENERAL_MILLS, scale: 1.4 },
-  { name: "Instacart", src: INSTACART, scale: 0.8 },
-  { name: "Bruce Power", src: BRUCE_POWER, scale: 1.3 },
+  { name: "Oreo", src: OREO },
+  { name: "Chips Ahoy!", src: CHIPS_AHOY },
+  { name: "belVita", src: BELVITA },
+  { name: "General Mills", src: GENERAL_MILLS },
+  { name: "Instacart", src: INSTACART },
+  { name: "Bruce Power", src: BRUCE_POWER },
 ];
 
 const LogoRow = ({ hidden = false }) => (
@@ -41,7 +41,6 @@ const LogoRow = ({ hidden = false }) => (
         <img
           src={brand.src}
           alt={hidden ? "" : brand.name}
-          style={brand.scale ? { height: `${1.75 * brand.scale}rem` } : undefined}
           loading="lazy"
           decoding="async"
         />
