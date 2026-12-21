@@ -5,13 +5,18 @@
   max-width: 700px;
   margin: 0 auto;
   padding: 0.5rem 1.5rem;
+  display: grid;
+  // Logo, then the longest title, then the dates in the space that's left, so
+  // the years line up close to the titles.
+  grid-template-columns: 9rem max-content 1fr;
+  column-gap: 10%;
 }
 
 .roles__row {
   display: grid;
-  grid-template-columns: 11rem 1fr auto;
-  gap: 1rem;
-  align-items: baseline;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
   padding: 0.9rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
@@ -20,23 +25,21 @@
   }
 }
 
-.roles__company {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--color-white);
+// Every logo fits the same box: wide ones fill the width, compact ones the
+// height. Rows stay one height and logos share a left edge.
+.roles__company img {
+  display: block;
+  width: 9rem;
+  height: 2.5rem;
+  object-fit: contain;
+  object-position: left center;
+  // Same white tone as the brand strip.
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
 }
 
 .roles__title {
   color: rgba(255, 255, 255, 0.85);
-}
-
-.roles__brands {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.85rem;
-  color: var(--color-light);
 }
 
 .roles__years {
@@ -46,23 +49,31 @@
   white-space: nowrap;
 }
 
-.roles__earlier {
-  max-width: 700px;
-  text-align: left;
-  margin: 0.75rem auto 2rem;
-  padding: 0 1.5rem;
+.roles__toggle {
+  @include glass(999px, $positioned: false);
+  @include glass-hover;
+  position: relative;
+  display: block;
+  margin: 1rem auto 2.5rem;
+  padding: 0.5rem 1.1rem;
+  color: var(--color-primary);
+  font-family: inherit;
   font-size: 0.85rem;
-  color: var(--color-light);
+  cursor: pointer;
 }
 
 @media screen and (max-width: 600px) {
   .roles {
+    display: block;
     padding: 0.25rem 1.1rem;
   }
 
   .roles__row {
-    grid-template-columns: 1fr auto;
-    row-gap: 0.15rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-column: auto;
+    column-gap: 0.75rem;
+    row-gap: 0.35rem;
   }
 
   .roles__title {

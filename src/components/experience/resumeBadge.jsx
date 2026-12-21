@@ -5,10 +5,10 @@ import { FaFileDownload } from "react-icons/fa";
 const ResumeBadge = () => {
   return (
     <a href={CV} download className="resume-badge">
-      <div className="resume-badge__logo">
-        <FaFileDownload />
-        <p>Résumé</p>
-      </div>
+      <span className="resume-badge__logo">
+        <FaFileDownload aria-hidden="true" />
+        <span>Résumé</span>
+      </span>
     </a>
   );
 };
