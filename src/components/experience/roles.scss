@@ -8,7 +8,7 @@
   display: grid;
   // Logo, then the longest title, then the dates. The last track eats the
   // leftover width so the years line up without sitting on the card edge.
-  grid-template-columns: 14rem max-content max-content 1fr;
+  grid-template-columns: 15.5rem max-content max-content 1fr;
   column-gap: 1rem;
 }
 
@@ -49,15 +49,22 @@
     max-width: 4.75rem;
     flex-shrink: 0;
   }
-}
 
-.roles__legal {
-  font-weight: 600;
-  font-size: 0.82rem;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--color-white);
-  white-space: nowrap;
+  // Mark plus the name from the logo file. Height caps the row; width
+  // yields so a phone can shrink it without stretching.
+  img.roles__lockup {
+    height: auto;
+    width: auto;
+    max-height: 2.85rem;
+    max-width: 100%;
+  }
+
+  // Already colored for the dark card. The row filter would flatten it.
+  img.roles__ink {
+    filter: none;
+    height: 2.35rem;
+    max-width: none;
+  }
 }
 
 .roles__title {
@@ -103,9 +110,5 @@
   .roles__title {
     grid-column: 1 / -1;
     grid-row: 2;
-  }
-
-  .roles__legal {
-    white-space: normal;
   }
 }
