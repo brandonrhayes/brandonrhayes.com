@@ -182,7 +182,6 @@ const About = () => {
     <>
       <section id="about">
         <h2>About Me</h2>
-        <p className="section__lede">0→1 Product Leadership | AI/ML & Marketplace Platforms | $2M+ to 9-Figure Impact</p>
 
         <div className="container about__cards">
           <article className="about__card">
@@ -334,10 +333,6 @@ const About = () => {
                 <FaChevronRight />
               </button>
             </div>
-
-            <p className="about__caption">
-              Product Builder · World Explorer · Investor in Quality
-            </p>
           </div>
           <div className="panel-wrapper">
             {!bioExpanded ? (
