@@ -24,9 +24,9 @@ const SERVICES = [
   {
     title: "Product Advisory",
     points: [
-      "Strategy audits that find what’s capping your growth",
-      "Go-to-market strategy for new verticals",
-      "PM mentorship & career development",
+      "Finding what’s capping your growth",
+      "Deciding what to build and what to stop",
+      "Coaching PMs to own outcomes",
     ],
     outcome: "You leave with a decision on what to build, what to stop, and who owns it",
   },
