@@ -3,7 +3,7 @@ import { FaPaperPlane } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
 import { FaRegCalendarPlus } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
-import EmailLink, { emailAddress } from "../common/EmailLink";
+import EmailLink from "../common/EmailLink";
 
 const Contact = () => {
   return (
@@ -58,7 +58,7 @@ const Contact = () => {
           <article className="contact__option">
             <FaPaperPlane className="contact__option-icon" />
             <h3>Email</h3>
-            <p className="contact__option-detail">{emailAddress()}</p>
+            <p className="contact__option-detail">Email me</p>
             <span className="contact__option-cta">Email me</span>
           </article>
         </EmailLink>
