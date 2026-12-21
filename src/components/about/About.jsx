@@ -194,7 +194,7 @@ const About = () => {
               Systems & Operations
             </h3>
             <small>
-              I ship small, then scale what works. In 2026 I replaced a 1.8-star Android app: it went from under a third of what the iPad app could do to three-quarters, and weekly active restaurants rose 4.4 points. At Cut+Dry, I built the schemas and transaction engine behind 10K+ categories and 1.2M+ rewards, and the syndication engine that moved 1M+ products across a three-sided marketplace.
+              I ship small, then scale what works. In 2026 I replaced a 1.8-star Android app: it went from under a third of what the iPad app could do to three-quarters, and the share of restaurants using it each week rose 4.4 points above the old app. At Cut+Dry, I built the schemas and transaction engine behind 10K+ categories and 1.2M+ rewards, and the syndication engine that moved 1M+ products across a three-sided marketplace.
             </small>
           </article>
         </div>
@@ -208,7 +208,7 @@ const About = () => {
             </p>
             <p>
               <strong className="about__thinking-lead">Build to stay honest</strong>
-              I’d rather prove an idea than describe it. Building shows me the trade-offs before they get expensive. I work AI-native, and at Cut+Dry and OpenTable it took my teams’ build cycles from weeks to days. On our AI assistant I owned the requirements, the front end and the tests that grade its answers, so our only backend engineer could stay on the agent.
+              I’d rather prove an idea than describe it. Building shows me the trade-offs before they get expensive. I work AI-native, and at Cut+Dry and OpenTable it took my teams’ build cycles from weeks to days. On our AI assistant I owned the requirements, the front end and the tests that grade its answers, so the one backend engineer on the project could stay on the agent.
             </p>
             <p>
               <strong className="about__thinking-lead">Solve for the whole system</strong>
