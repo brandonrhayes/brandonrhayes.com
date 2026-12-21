@@ -232,61 +232,58 @@
   @include glass-tray-toggle;
 }
 
+// Five dots: the current photo in the middle, two neighbours each side,
+// shrinking with distance. Each is a full 24px tap target.
+.about__carousel-dots {
+  display: flex;
+  align-items: center;
+}
+
 .about__carousel-indicator {
-  @include glass-dot(0.75rem);
-  // Painted dot stays the mixin size. The 24px box is the hit target.
+  --dot: 0.75rem;
   position: relative;
   width: 24px;
   height: 24px;
-  margin-inline: calc((0.75rem - 24px) / 2);
-  margin-block: calc((0.75rem - 24px) / 2);
+  padding: 0;
   border: 0;
   background: transparent;
+  cursor: pointer;
 
   &::before {
     content: "";
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 0.75rem;
-    height: 0.75rem;
+    width: var(--dot);
+    height: var(--dot);
     border-radius: 50%;
     border: 2px solid var(--color-white);
-    background: transparent;
     transform: translate(-50%, -50%);
-    transition: background var(--glass-ease), border-color var(--glass-ease),
-      transform var(--glass-ease);
+    transition: background var(--glass-ease), border-color var(--glass-ease);
   }
 
-  &:hover {
-    background: transparent;
-    transform: none;
-
-    &::before {
-      background: rgba(255, 255, 255, 0.5);
-      transform: translate(-50%, -50%) scale(1.2);
-    }
+  &:hover::before {
+    background: rgba(255, 255, 255, 0.5);
   }
 
-  &.active {
-    background: transparent;
-    transform: none;
+  &--0 {
+    --dot: 0.85rem;
 
-    &::before {
+    &::before,
+    &:hover::before {
       background: var(--color-primary);
       border-color: var(--color-primary);
-      transform: translate(-50%, -50%) scale(1.3);
     }
   }
 
-  @media screen and (max-width: 800px) {
-    margin-inline: calc((0.6rem - 24px) / 2);
-    margin-block: calc((0.6rem - 24px) / 2);
+  &--1 {
+    --dot: 0.6rem;
+    opacity: 0.85;
+  }
 
-    &::before {
-      width: 0.6rem;
-      height: 0.6rem;
-    }
+  &--2 {
+    --dot: 0.42rem;
+    opacity: 0.6;
   }
 }
 

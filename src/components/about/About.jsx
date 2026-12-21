@@ -96,6 +96,28 @@ const About = () => {
   if (!wantedIndexes.every((index) => loaded.has(index))) {
     setLoaded(new Set([...loaded, ...wantedIndexes]));
   }
+  // The dot strip shows the current photo and two on each side. When the
+  // photo changes, the strip slides one step the way it moved.
+  const [dotWindow, setDotWindow] = useState({ index: 0, step: 0 });
+  if (dotWindow.index !== currentIndex) {
+    const forward = (currentIndex - dotWindow.index + neighbourCount) % neighbourCount;
+    setDotWindow({
+      index: currentIndex,
+      step: forward <= neighbourCount / 2 ? 1 : -1,
+    });
+  }
+  // Slide the strip with the Web Animations API rather than remounting it,
+  // so a keyboard user's focus stays on the dot they pressed.
+  const dotsRef = useRef(null);
+  useEffect(() => {
+    const strip = dotsRef.current;
+    if (!strip || !dotWindow.step) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    strip.animate(
+      [{ transform: `translateX(${dotWindow.step * 24}px)` }, { transform: "none" }],
+      { duration: 450, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+    );
+  }, [dotWindow]);
   const bioToggleRef = useRef(null);
 
   const handleHideBio = () => {
@@ -304,18 +326,25 @@ const About = () => {
                   >
                     {paused ? <FaPlay /> : <FaPause />}
                   </button>
-                  {images.map((_, index) => (
-                    <button
-                      type="button"
-                      key={index}
-                      className={`about__carousel-indicator ${
-                        index === currentIndex ? "active" : ""
-                      }`}
-                      onClick={() => goToSlide(index)}
-                      aria-label={`Show photo ${index + 1} of ${images.length}`}
-                      aria-current={index === currentIndex ? "true" : undefined}
-                    />
-                  ))}
+                  <div className="about__carousel-dots" ref={dotsRef}>
+                    {[-2, -1, 0, 1, 2].map((offset) => {
+                      const index = (currentIndex + offset + images.length) % images.length;
+                      return (
+                        <button
+                          type="button"
+                          key={offset}
+                          className={`about__carousel-indicator about__carousel-indicator--${Math.abs(offset)}`}
+                          onClick={() => {
+                            goToSlide(index);
+                            // The chosen photo moves to the middle dot, so focus follows it.
+                            requestAnimationFrame(() => dotsRef.current?.children[2]?.focus());
+                          }}
+                          aria-label={`Show photo ${index + 1} of ${images.length}`}
+                          aria-current={offset === 0 ? "true" : undefined}
+                        />
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
