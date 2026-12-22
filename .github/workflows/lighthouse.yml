@@ -31,7 +31,8 @@ jobs:
 
       - name: Run Lighthouse
         id: lighthouse
-        uses: treosh/lighthouse-ci-action@v12
+        # Pinned to a commit: this job can write to pull requests, and tags can move.
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
         with:
           configPath: ./lighthouserc.json
           uploadArtifacts: true
