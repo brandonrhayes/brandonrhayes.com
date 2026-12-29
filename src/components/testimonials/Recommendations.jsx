@@ -306,18 +306,20 @@ const Recommendations = () => {
           >
             {paused ? <FaPlay /> : <FaPause />}
           </button>
-          {testimonials.map((rec, index) => (
-            <button
-              type="button"
-              key={index}
-              className={`recommendations__dots-dot ${
-                index === currentIndex ? "active" : ""
-              }`}
-              onClick={() => goToSlide(index)}
-              aria-label={`Show testimonial from ${rec.name}`}
-              aria-current={index === currentIndex ? "true" : undefined}
-            />
-          ))}
+          <div className="recommendations__dots-list">
+            {testimonials.map((rec, index) => (
+              <button
+                type="button"
+                key={index}
+                className={`recommendations__dots-dot ${
+                  index === currentIndex ? "active" : ""
+                }`}
+                onClick={() => goToSlide(index)}
+                aria-label={`Show testimonial from ${rec.name}`}
+                aria-current={index === currentIndex ? "true" : undefined}
+              />
+            ))}
+          </div>
         </div>
       </section>
     </div>

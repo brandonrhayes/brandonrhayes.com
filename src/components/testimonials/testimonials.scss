@@ -201,9 +201,20 @@
     @include glass-tray($positioned: true);
     width: max-content;
     max-width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
+    gap: 0.25rem;
+    padding: 6px 0.6rem;
     margin: 1.25rem auto 0;
+
+    &-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+
+      // One row of 24px targets doesn't fit a phone, so use even rows of 8.
+      @media screen and (max-width: 500px) {
+        max-width: calc(8 * 24px);
+      }
+    }
 
     &-dot {
       @include glass-dot(0.6rem);
