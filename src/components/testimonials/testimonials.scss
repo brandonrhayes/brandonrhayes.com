@@ -219,8 +219,29 @@
     // current one biggest at the top, the rest shrinking down each side. Dots
     // slide along the arch and wrap round from last to first.
     @media screen and (max-width: 500px) {
-      // Balances the pause button so the current dot is centred on screen.
-      padding-right: calc(0.6rem + 24px + 0.25rem);
+      // No glass here: the dots sit straight on the page, with the play/pause
+      // button tucked into the arch under the current dot.
+      flex-direction: column-reverse;
+      gap: 0;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+
+      &::before {
+        content: none;
+      }
+
+      .recommendations__pause {
+        width: 32px;
+        height: 32px;
+        margin-top: -10px;
+        // Above the dot row, which would cover the top of the tap area.
+        position: relative;
+        z-index: 1;
+        font-size: 0.75rem;
+      }
 
       &-list {
         display: block;
