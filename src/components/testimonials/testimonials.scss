@@ -209,15 +209,57 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-
-      // One row of 24px targets doesn't fit a phone, so use even rows of 8.
-      @media screen and (max-width: 500px) {
-        max-width: calc(8 * 24px);
-      }
     }
 
     &-dot {
       @include glass-dot(0.6rem);
+    }
+
+    // A full row doesn't fit a phone. Show seven dots on an arch instead: the
+    // current one biggest at the top, the rest shrinking down each side. Dots
+    // slide along the arch and wrap round from last to first.
+    @media screen and (max-width: 500px) {
+      // Balances the pause button so the current dot is centred on screen.
+      padding-right: calc(0.6rem + 24px + 0.25rem);
+
+      &-list {
+        display: block;
+        position: relative;
+        width: calc(7 * 26px);
+        height: 38px;
+      }
+
+      &-dot {
+        position: absolute;
+        top: 0;
+        left: calc(50% - 12px);
+        opacity: calc(1 - var(--distance) * 0.14);
+        transform: translate(
+          calc(var(--offset) * 26px),
+          calc(var(--distance) * var(--distance) * 1.5px)
+        );
+        transition: transform var(--glass-ease), opacity var(--glass-ease),
+          visibility var(--glass-ease);
+
+        &::before,
+        &:hover::before,
+        &.active::before {
+          transform: translate(-50%, -50%)
+            scale(calc(1.5 - var(--distance) * 0.27));
+        }
+
+        &.far {
+          opacity: 0;
+          visibility: hidden;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          &,
+          &::before {
+            transition: none;
+          }
+        }
+      }
     }
   }
 
