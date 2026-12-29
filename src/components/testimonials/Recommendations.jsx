@@ -15,6 +15,19 @@ import {
 // Letters are long, so each one stays up for 9 seconds.
 const AUTOPLAY_MS = 9000;
 
+// Phones show the current dot and three on each side.
+const DOTS_EACH_SIDE = 3;
+
+// Steps from the current dot to this one, the short way round, so the first
+// and last dots sit next to each other. Hidden dots all wait one step past
+// the visible ones, or they would widen the page on small phones.
+const dotOffset = (index, current, total) => {
+  const half = Math.floor(total / 2);
+  const offset = ((index - current + half + total) % total) - half;
+  const limit = DOTS_EACH_SIDE + 1;
+  return Math.max(-limit, Math.min(limit, offset));
+};
+
 // The scrollable letter text with a fade that follows the scroll.
 // Defined outside Recommendations so a slide change does not remount it
 // and reset the reader's scroll position.
@@ -98,6 +111,9 @@ const Recommendations = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const trackRef = useRef(null);
   const cardRef = useRef(null);
+  // The card a dot or autoplay is scrolling to, so the cards passed on the
+  // way don't each become the current one.
+  const scrollTargetRef = useRef(null);
   const total = testimonials.length;
   const [cardWidth, setCardWidth] = useState(0);
   const sectionRef = useRef(null);
@@ -131,6 +147,7 @@ const Recommendations = () => {
     const track = trackRef.current;
     const card = track?.children[index];
     if (!card || window.innerWidth > 1024) return;
+    scrollTargetRef.current = index;
     const scroller =
       track.scrollWidth > track.clientWidth ? track : track.parentElement;
     scroller.scrollTo({
@@ -170,17 +187,32 @@ const Recommendations = () => {
 
     const handleScroll = () => {
       if (window.innerWidth > 1024) return; // only mobile
-      const scrollLeft = track.scrollLeft;
-      const width = cardRef.current?.offsetWidth || 1;
-      const gap = parseFloat(getComputedStyle(track).gap) || 0;
-      const fullWidth = width + gap;
+      // The current card is the one nearest the middle of the row.
+      const middle = track.scrollLeft + track.clientWidth / 2;
+      const distances = [...track.children].map((card) =>
+        Math.abs(card.offsetLeft + card.offsetWidth / 2 - middle),
+      );
+      const index = distances.indexOf(Math.min(...distances));
 
-      const index = Math.round(scrollLeft / fullWidth);
+      if (scrollTargetRef.current !== null) {
+        if (index !== scrollTargetRef.current) return;
+        scrollTargetRef.current = null;
+      }
       setCurrentIndex(index);
+    };
+    // A swipe takes over from any scroll still running.
+    const handleUserScroll = () => {
+      scrollTargetRef.current = null;
     };
 
     track.addEventListener("scroll", handleScroll);
-    return () => track.removeEventListener("scroll", handleScroll);
+    track.addEventListener("touchstart", handleUserScroll, { passive: true });
+    track.addEventListener("wheel", handleUserScroll, { passive: true });
+    return () => {
+      track.removeEventListener("scroll", handleScroll);
+      track.removeEventListener("touchstart", handleUserScroll);
+      track.removeEventListener("wheel", handleUserScroll);
+    };
   }, []);
 
   return (
@@ -307,18 +339,23 @@ const Recommendations = () => {
             {paused ? <FaPlay /> : <FaPause />}
           </button>
           <div className="recommendations__dots-list">
-            {testimonials.map((rec, index) => (
-              <button
-                type="button"
-                key={index}
-                className={`recommendations__dots-dot ${
-                  index === currentIndex ? "active" : ""
-                }`}
-                onClick={() => goToSlide(index)}
-                aria-label={`Show testimonial from ${rec.name}`}
-                aria-current={index === currentIndex ? "true" : undefined}
-              />
-            ))}
+            {testimonials.map((rec, index) => {
+              const offset = dotOffset(index, currentIndex, total);
+              const distance = Math.abs(offset);
+              return (
+                <button
+                  type="button"
+                  key={index}
+                  className={`recommendations__dots-dot ${
+                    index === currentIndex ? "active" : ""
+                  } ${distance > DOTS_EACH_SIDE ? "far" : ""}`}
+                  style={{ "--offset": offset, "--distance": distance }}
+                  onClick={() => goToSlide(index)}
+                  aria-label={`Show testimonial from ${rec.name}`}
+                  aria-current={index === currentIndex ? "true" : undefined}
+                />
+              );
+            })}
           </div>
         </div>
       </section>
